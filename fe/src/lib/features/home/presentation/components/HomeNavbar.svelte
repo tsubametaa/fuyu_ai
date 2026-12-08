@@ -1,7 +1,7 @@
 <script lang="ts">
   import { LogIn } from '@lucide/svelte';
   import type { ResolvedTheme } from '$lib/features/theme';
-  import { NekoMark } from '$lib/shared/ui';
+  import { FuyuMark } from '$lib/shared/ui';
   import HomeThemeSwitch from './HomeThemeSwitch.svelte';
 
   interface Props {
@@ -31,9 +31,9 @@
       href={homeHref}
       class="inline-flex min-h-[40px] items-center gap-2.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
-      <NekoMark size="md" />
+      <FuyuMark size="md" />
       <span class="text-base font-extrabold tracking-tight md:text-lg">
-        NEKO <span class="text-primary">AI</span>
+        FUYU <span class="text-primary">AI</span>
       </span>
     </a>
 

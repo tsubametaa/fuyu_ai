@@ -13,7 +13,7 @@
     X,
   } from "@lucide/svelte";
   import type { SettingsTab } from "$lib/features/settings";
-  import { Button, Input, NekoMark } from "$lib/shared/ui";
+  import { Button, Input, FuyuMark } from "$lib/shared/ui";
   import type {
     Conversation,
     ConversationGroup,
@@ -62,9 +62,9 @@
   <div class="flex flex-col gap-3 p-3 border-b-2 border-line">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <NekoMark size="sm" />
+        <FuyuMark size="sm" />
         <span class="text-sm font-extrabold tracking-tight text-ink">
-          NEKO <span class="text-primary">AI</span>
+          FUYU <span class="text-primary">AI</span>
         </span>
       </div>
 

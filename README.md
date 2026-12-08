@@ -1,4 +1,4 @@
-# TAKO AI (`chatbot_kka`)
+# FUYU AI (`chatbot_kka`)
 
 Platform chatbot pembelajaran interaktif untuk mata pelajaran **Koding dan Kecerdasan Artifisial (KKA)** jenjang SMA/SMK Kelas X, lengkap dengan **Ruang Diskusi Siswa** dan **Panel Admin & Guru**.
 

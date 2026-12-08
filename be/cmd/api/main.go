@@ -86,7 +86,7 @@ func main() {
 
 	apiIndexHandler := func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{
-			"service": "TAKO AI Backend Gateway (Golang / Gin)",
+			"service": "FUYU AI Backend Gateway (Golang / Gin)",
 			"version": "v1",
 			"status":  "ok",
 			"endpoints": gin.H{

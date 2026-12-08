@@ -3,24 +3,24 @@ html[data-theme="light"] {
   color-scheme: light;
   --radius: 0.875rem;
 
-  /* NEKO AI Surface & Brand Tokens (Light Mode) */
-  --background: #faf8f5;
+  /* FUYU AI Surface & Brand Tokens (Light Mode — Hijau Sage & Mustard) */
+  --background: #fbfbf9;
   --surface: #ffffff;
-  --surface-soft: #f4f1fb;
-  --sage: #6366f1;
-  --sage-deep: #3730a3;
-  --primary: #4338ca;
+  --surface-soft: #f4f6f4;
+  --sage: #789d8e;
+  --sage-deep: #4e6b5f;
+  --primary: #4e6b5f;
   --on-primary: #ffffff;
-  --mustard: #f59e0b;
-  --on-mustard: #18181b;
-  --mustard-soft: #fef3c7;
-  --accent: #f59e0b;
-  --on-accent: #18181b;
-  --text: #18181b;
-  --muted: #52525b;
-  --border: #18181b;
-  --border-subtle: #e2dcf0;
-  --danger: #dc2626;
+  --mustard: #e1ad01;
+  --on-mustard: #1a1f1d;
+  --mustard-soft: #fdf6dc;
+  --accent: #e1ad01;
+  --on-accent: #1a1f1d;
+  --text: #1a201c;
+  --muted: #536259;
+  --border: #1a201c;
+  --border-subtle: #d3ded7;
+  --danger: #d9383a;
 
   /* shadcn/ui Semantic Token Pairs */
   --foreground: var(--text);
@@ -40,8 +40,8 @@ html[data-theme="light"] {
 
   /* Neo-Brutalism Design Tokens (Light Mode) */
   --neo-border-width: 2px;
-  --neo-border-color: #18181b;
-  --neo-shadow-color: #18181b;
+  --neo-border-color: #1a201c;
+  --neo-shadow-color: #1a201c;
   --neo-shadow: 4px 4px 0px var(--neo-shadow-color);
   --neo-shadow-sm: 2.5px 2.5px 0px var(--neo-shadow-color);
   --neo-shadow-lg: 6px 6px 0px var(--neo-shadow-color);
@@ -57,24 +57,24 @@ html[data-theme="dark"] {
   color-scheme: dark;
   --radius: 0.875rem;
 
-  /* NEKO AI Surface & Brand Tokens (Dark Mode) */
-  --background: #0f0e17;
-  --surface: #181726;
-  --surface-soft: #222036;
-  --sage: #818cf8;
-  --sage-deep: #4338ca;
-  --primary: #818cf8;
-  --on-primary: #0f0e17;
-  --mustard: #f59e0b;
-  --on-mustard: #18181b;
-  --mustard-soft: #3b2506;
-  --accent: #f59e0b;
-  --on-accent: #18181b;
-  --text: #f4f4f8;
-  --muted: #a7a5be;
-  --border: #4c496b;
-  --border-subtle: #2a2842;
-  --danger: #f87171;
+  /* FUYU AI Surface & Brand Tokens (Dark Mode — Hijau Sage & Mustard) */
+  --background: #121714;
+  --surface: #1c2420;
+  --surface-soft: #25302a;
+  --sage: #8ab09c;
+  --sage-deep: #4e6b5f;
+  --primary: #8ab09c;
+  --on-primary: #121714;
+  --mustard: #e1ad01;
+  --on-mustard: #121714;
+  --mustard-soft: #382c05;
+  --accent: #e1ad01;
+  --on-accent: #121714;
+  --text: #eff4f1;
+  --muted: #a4b4ab;
+  --border: #4a5d52;
+  --border-subtle: #2b3931;
+  --danger: #ffb4ab;
 
   /* shadcn/ui Semantic Token Pairs */
   --foreground: var(--text);
@@ -88,13 +88,13 @@ html[data-theme="dark"] {
   --muted-foreground: var(--muted);
   --accent-foreground: var(--on-accent);
   --destructive: var(--danger);
-  --destructive-foreground: #0f0e17;
+  --destructive-foreground: #121714;
   --input: var(--border);
   --ring: var(--primary);
 
   /* Neo-Brutalism Design Tokens (Dark Mode) */
   --neo-border-width: 2px;
-  --neo-border-color: #4c496b;
+  --neo-border-color: #4a5d52;
   --neo-shadow-color: #000000;
   --neo-shadow: 4px 4px 0px var(--neo-shadow-color);
   --neo-shadow-sm: 2.5px 2.5px 0px var(--neo-shadow-color);

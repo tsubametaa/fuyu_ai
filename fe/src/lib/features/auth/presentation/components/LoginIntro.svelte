@@ -1,13 +1,13 @@
 <script lang="ts">
   import { BookOpen, CheckCircle2, MessageSquare } from '@lucide/svelte';
-  import { Card, NekoMark } from '$lib/shared/ui';
+  import { Card, FuyuMark } from '$lib/shared/ui';
 </script>
 
 <div class="hidden flex-col justify-between p-8 lg:flex lg:w-1/2">
   <div class="flex items-center gap-2.5">
-    <NekoMark size="lg" />
+    <FuyuMark size="lg" />
     <span class="text-base font-extrabold text-ink">
-      NEKO <span class="text-primary">AI</span>
+      FUYU <span class="text-primary">AI</span>
     </span>
   </div>
 

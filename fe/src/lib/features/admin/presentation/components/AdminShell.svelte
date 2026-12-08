@@ -17,7 +17,7 @@
   } from '@lucide/svelte';
   import type { ResolvedTheme, ThemePreference } from '$lib/features/theme';
   import { ThemeToggle } from '$lib/features/theme';
-  import { NekoMark } from '$lib/shared/ui';
+  import { FuyuMark } from '$lib/shared/ui';
   import type { AdminSectionId } from '../../domain/navigation';
 
   export interface AdminNavLink {
@@ -109,10 +109,10 @@
       <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
         <div class="flex h-16 shrink-0 items-center justify-between border-b-2 border-line px-4">
           <div class="flex items-center gap-2.5">
-            <NekoMark size="md" />
+            <FuyuMark size="md" />
             <div class="flex flex-col">
               <span class="text-sm font-extrabold text-ink">
-                NEKO <span class="text-primary">AI</span>
+                FUYU <span class="text-primary">AI</span>
               </span>
               <span class="text-[11px] font-semibold text-muted">Panel Admin & Guru</span>
             </div>

@@ -38,7 +38,7 @@
 </script>
 
 <span
-  data-slot="neko-mark"
+  data-slot="fuyu-mark"
   aria-hidden={ariaHidden ? 'true' : undefined}
   class="inline-flex shrink-0 items-center justify-center {boxSizes[size]} {variantClasses[variant]} {className}"
 >
@@ -50,21 +50,30 @@
     aria-hidden="true"
   >
     <path
-      d="M5 10.5L6.2 4.5C6.4 3.7 7.4 3.4 8 4L10.6 6.6C11.5 6.3 12.5 6.3 13.4 6.6L16 4C16.6 3.4 17.6 3.7 17.8 4.5L19 10.5C20 11.7 20.5 13.1 20.5 14.7C20.5 18.4 16.7 21 12 21C7.3 21 3.5 18.4 3.5 14.7C3.5 13.1 4 11.7 5 10.5Z"
-      fill="currentColor"
-      fill-opacity="0.16"
+      d="M12 3.5V20.5"
       stroke="currentColor"
-      stroke-width="2"
-      stroke-linejoin="round"
+      stroke-width="2.1"
+      stroke-linecap="round"
     />
-    <circle cx="9.2" cy="13.5" r="1.15" fill="currentColor" />
-    <circle cx="14.8" cy="13.5" r="1.15" fill="currentColor" />
     <path
-      d="M11 16.1L12 17L13 16.1"
+      d="M4.6 7.8L19.4 16.2"
+      stroke="currentColor"
+      stroke-width="2.1"
+      stroke-linecap="round"
+    />
+    <path
+      d="M19.4 7.8L4.6 16.2"
+      stroke="currentColor"
+      stroke-width="2.1"
+      stroke-linecap="round"
+    />
+    <circle
+      cx="12"
+      cy="12"
+      r="2.8"
+      fill="var(--surface)"
       stroke="currentColor"
       stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
     />
   </svg>
 </span>

@@ -117,7 +117,7 @@ export interface TechTextSettings {
 }
 
 export const DEFAULT_TECH_TEXT_SETTINGS: TechTextSettings = {
-  text: 'NEKO AI',
+  text: 'FUYU AI',
   fontFamily: '',
   fontWeight: 800,
   fontSize: 150,

@@ -20,16 +20,16 @@ const HOST_TO_SITE: Record<string, SubdomainSite> = {
   'utaaa.io': 'home',
   'www.utaaa.io': 'home',
   'chat.utaaa.io': 'chat',
-  'neko.ai.id': 'home',
-  'www.neko.ai.id': 'home',
-  'chat.neko.ai.id': 'chat',
-  'admin.neko.ai.id': 'admin',
-  'auth.neko.ai.id': 'auth',
-  'neko.localhost': 'home',
-  'www.neko.localhost': 'home',
-  'chat.neko.localhost': 'chat',
-  'admin.neko.localhost': 'admin',
-  'auth.neko.localhost': 'auth',
+  'fuyu.ai.id': 'home',
+  'www.fuyu.ai.id': 'home',
+  'chat.fuyu.ai.id': 'chat',
+  'admin.fuyu.ai.id': 'admin',
+  'auth.fuyu.ai.id': 'auth',
+  'fuyu.localhost': 'home',
+  'www.fuyu.localhost': 'home',
+  'chat.fuyu.localhost': 'chat',
+  'admin.fuyu.localhost': 'admin',
+  'auth.fuyu.localhost': 'auth',
   'ai.localhost': 'home',
   'chat.localhost': 'chat',
   'admin.localhost': 'admin',
@@ -48,11 +48,11 @@ function resolveDomainBase(hostname: string): DomainBase | null {
   if (host === 'utaaa.io' || host.endsWith('.utaaa.io')) {
     return { rootDomain: 'utaaa.io', homeHost: 'ai.utaaa.io', unifiedHomeAuthAdmin: true };
   }
-  if (host === 'neko.ai.id' || host.endsWith('.neko.ai.id')) {
-    return { rootDomain: 'neko.ai.id', homeHost: 'neko.ai.id' };
+  if (host === 'fuyu.ai.id' || host.endsWith('.fuyu.ai.id')) {
+    return { rootDomain: 'fuyu.ai.id', homeHost: 'fuyu.ai.id' };
   }
-  if (host === 'neko.localhost' || host.endsWith('.neko.localhost')) {
-    return { rootDomain: 'neko.localhost', homeHost: 'neko.localhost' };
+  if (host === 'fuyu.localhost' || host.endsWith('.fuyu.localhost')) {
+    return { rootDomain: 'fuyu.localhost', homeHost: 'fuyu.localhost' };
   }
   if (['ai.localhost', 'chat.localhost', 'admin.localhost', 'auth.localhost'].includes(host)) {
     return { rootDomain: 'localhost', homeHost: 'ai.localhost' };

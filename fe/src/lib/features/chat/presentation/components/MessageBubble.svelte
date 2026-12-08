@@ -8,13 +8,13 @@
     SourceChip,
     SourcePanel,
   } from '$lib/features/sources';
-  import { NekoMark } from '$lib/shared/ui';
+  import { FuyuMark } from '$lib/shared/ui';
   import type { GenerationStatus } from '../../domain/generation';
   import type { Message } from '../../domain/message';
   import { splitGuidingQuestion } from '../../domain/responseFormat';
   import AttachmentChip from './AttachmentChip.svelte';
   import MessageMarkdown from './MessageMarkdown.svelte';
-  import NekoThinkingStatus from './NekoThinkingStatus.svelte';
+  import FuyuThinkingStatus from './FuyuThinkingStatus.svelte';
 
   interface Props {
     message: Message;
@@ -78,9 +78,9 @@
       >
         <div class="flex items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <NekoMark size="xs" />
+            <FuyuMark size="xs" />
             <span class="text-[11px] font-extrabold tracking-wide text-muted uppercase">
-              NEKO AI
+              FUYU AI
             </span>
             {#if message.thinkingSeconds && (!message.isStreaming || message.content)}
               <span
@@ -114,7 +114,7 @@
         {#if parsedResponse.body}
           <MessageMarkdown content={parsedResponse.body} />
         {:else if message.isStreaming}
-          <NekoThinkingStatus
+          <FuyuThinkingStatus
             {status}
             hasSources={Boolean(message.sources && message.sources.length > 0)}
           />

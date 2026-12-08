@@ -143,7 +143,7 @@ export async function exportAdminChatsJson(
   const today = new Date().toISOString().slice(0, 10);
   const filename = resolveDownloadFilename(
     res.headers.get('Content-Disposition'),
-    `neko-ai-chat-history-${scope}-${today}.json`,
+    `fuyu-ai-chat-history-${scope}-${today}.json`,
   );
 
   const objectUrl = URL.createObjectURL(blob);

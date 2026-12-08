@@ -91,7 +91,7 @@
               Pengaturan & Preferensi
             </h2>
             <p class="text-[10.5px] md:text-[11px] text-muted">
-              Personalisasi jawaban NEKO AI, tema visual, dan profil akun
+              Personalisasi jawaban FUYU AI, tema visual, dan profil akun
             </p>
           </div>
         </div>
