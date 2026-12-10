@@ -8,13 +8,13 @@
     SourceChip,
     SourcePanel,
   } from '$lib/features/sources';
-  import { FuyuMark } from '$lib/shared/ui';
+  import { FuwaMark } from '$lib/shared/ui';
   import type { GenerationStatus } from '../../domain/generation';
   import type { Message } from '../../domain/message';
   import { splitGuidingQuestion } from '../../domain/responseFormat';
   import AttachmentChip from './AttachmentChip.svelte';
   import MessageMarkdown from './MessageMarkdown.svelte';
-  import FuyuThinkingStatus from './FuyuThinkingStatus.svelte';
+  import FuwaThinkingStatus from './FuwaThinkingStatus.svelte';
 
   interface Props {
     message: Message;
@@ -78,9 +78,9 @@
       >
         <div class="flex items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <FuyuMark size="xs" />
+            <FuwaMark size="xs" />
             <span class="text-[11px] font-extrabold tracking-wide text-muted uppercase">
-              FUYU AI
+              FUWA AI
             </span>
             {#if message.thinkingSeconds && (!message.isStreaming || message.content)}
               <span
@@ -114,7 +114,7 @@
         {#if parsedResponse.body}
           <MessageMarkdown content={parsedResponse.body} />
         {:else if message.isStreaming}
-          <FuyuThinkingStatus
+          <FuwaThinkingStatus
             {status}
             hasSources={Boolean(message.sources && message.sources.length > 0)}
           />

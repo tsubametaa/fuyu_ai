@@ -1,6 +1,6 @@
-# Arsitektur Sistem — FUYU AI (`chatbot_kka`)
+# Arsitektur Sistem — FUWA AI (`chatbot_kka`)
 
-Dokumen ini menjelaskan rancangan arsitektur perangkat lunak, batas keamanan, pemisahan penyimpanan data, serta alur komunikasi hulu ke hilir pada platform **FUYU AI** untuk pembelajaran Koding dan Kecerdasan Artifisial (KKA).
+Dokumen ini menjelaskan rancangan arsitektur perangkat lunak, batas keamanan, pemisahan penyimpanan data, serta alur komunikasi hulu ke hilir pada platform **FUWA AI** untuk pembelajaran Koding dan Kecerdasan Artifisial (KKA).
 
 ---
 

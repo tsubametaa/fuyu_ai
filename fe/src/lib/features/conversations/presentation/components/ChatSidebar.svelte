@@ -1,6 +1,8 @@
 <script lang="ts">
   import {
+    BookOpen,
     BotMessageSquare,
+    Compass,
     HelpCircle,
     LogOut,
     MoreVertical,
@@ -13,7 +15,7 @@
     X,
   } from "@lucide/svelte";
   import type { SettingsTab } from "$lib/features/settings";
-  import { Button, Input, FuyuMark } from "$lib/shared/ui";
+  import { Button, Input, FuwaMark } from "$lib/shared/ui";
   import type {
     Conversation,
     ConversationGroup,
@@ -33,6 +35,9 @@
     ondelete?: (conv: Conversation) => void;
     onclose?: () => void;
     oncollapse?: () => void;
+    activeGuideTab?: 'library' | 'manual' | null;
+    onopenlibrary?: () => void;
+    onopenmanual?: () => void;
     onopensettings?: (tab: SettingsTab) => void;
     onlogout?: () => void;
   }
@@ -50,6 +55,9 @@
     ondelete,
     onclose,
     oncollapse,
+    activeGuideTab = null,
+    onopenlibrary,
+    onopenmanual,
     onopensettings,
     onlogout,
   }: Props = $props();
@@ -62,9 +70,9 @@
   <div class="flex flex-col gap-3 p-3 border-b-2 border-line">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <FuyuMark size="sm" />
+        <FuwaMark size="sm" />
         <span class="text-sm font-extrabold tracking-tight text-ink">
-          FUYU <span class="text-primary">AI</span>
+          FUWA <span class="text-primary">AI</span>
         </span>
       </div>
 
@@ -99,6 +107,37 @@
       <Plus class="h-4 w-4" aria-hidden="true" />
       <span>Percakapan baru</span>
     </Button>
+
+    <div data-slot="sidebar-group" class="flex flex-col gap-1 pt-0.5">
+      <p class="px-1.5 text-[11px] font-semibold text-muted">
+        Eksplorasi
+      </p>
+      <div class="flex flex-col gap-1">
+        <button
+          type="button"
+          class="flex min-h-[44px] w-full touch-manipulation items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs transition lg:min-h-[38px] {activeGuideTab === 'library'
+            ? 'border-line bg-surface font-bold text-ink shadow-[2px_2px_0px_var(--neo-shadow-color)]'
+            : 'border-transparent font-semibold text-ink hover:border-line/20 hover:bg-surface'}"
+          onclick={() => onopenlibrary?.()}
+        >
+          <span class="flex min-w-0 items-center gap-2">
+            <BookOpen class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <span class="truncate">Pustaka Materi</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="flex min-h-[44px] w-full touch-manipulation items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition lg:min-h-[38px] {activeGuideTab === 'manual'
+            ? 'border-line bg-surface font-bold text-ink shadow-[2px_2px_0px_var(--neo-shadow-color)]'
+            : 'border-transparent font-semibold text-ink hover:border-line/20 hover:bg-surface'}"
+          onclick={() => onopenmanual?.()}
+        >
+          <Compass class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          <span class="truncate">Panduan Penggunaan</span>
+        </button>
+      </div>
+    </div>
 
     <!-- Kolom Pencarian -->
     <div class="relative w-full">

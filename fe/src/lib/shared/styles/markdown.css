@@ -1,7 +1,7 @@
-/* Custom Tailwind CSS v4 Typography theme for FUYU AI chat responses
+/* Custom Tailwind CSS v4 Typography theme for FUWA AI chat responses
  * Follows @tailwindcss/typography --tw-prose-* variable contract and
  * shadcn/ui typeset spacing rhythm for comfortable student reading. */
-@utility prose-fuyu {
+@utility prose-fuwa {
   --tw-prose-body: var(--text);
   --tw-prose-headings: var(--text);
   --tw-prose-lead: var(--muted);
@@ -22,49 +22,49 @@
   --tw-prose-td-borders: var(--border-subtle);
 }
 
-.fuyu-markdown {
+.fuwa-markdown {
   color: var(--text);
   font-size: 0.9rem;
   line-height: 1.72;
   overflow-wrap: anywhere;
 }
 
-.fuyu-markdown--compact {
+.fuwa-markdown--compact {
   font-size: 0.875rem;
   line-height: 1.55;
 }
 
-.fuyu-markdown > :first-child {
+.fuwa-markdown > :first-child {
   margin-top: 0;
 }
 
-.fuyu-markdown > :last-child {
+.fuwa-markdown > :last-child {
   margin-bottom: 0;
 }
 
-.fuyu-markdown p {
+.fuwa-markdown p {
   margin-top: 0.7em;
   margin-bottom: 0.7em;
 }
 
-.fuyu-markdown em {
+.fuwa-markdown em {
   color: var(--text);
   font-style: italic;
 }
 
-.fuyu-markdown strong,
-.fuyu-markdown b {
+.fuwa-markdown strong,
+.fuwa-markdown b {
   color: var(--text);
   font-weight: 700;
 }
 
 /* Remove @tailwindcss/typography generated literal backticks around inline code */
-.fuyu-markdown :not(pre) > code::before,
-.fuyu-markdown :not(pre) > code::after {
+.fuwa-markdown :not(pre) > code::before,
+.fuwa-markdown :not(pre) > code::after {
   content: none;
 }
 
-.fuyu-markdown :not(pre) > code {
+.fuwa-markdown :not(pre) > code {
   display: inline-block;
   padding: 0.08rem 0.42rem;
   margin: 0 0.05rem;
@@ -79,7 +79,7 @@
   vertical-align: baseline;
 }
 
-.fuyu-markdown pre {
+.fuwa-markdown pre {
   margin: 0.9em 0;
   padding: 0.9rem 1rem;
   border-radius: 0.75rem;
@@ -90,7 +90,7 @@
   line-height: 1.6;
 }
 
-.fuyu-markdown pre code {
+.fuwa-markdown pre code {
   border: none;
   background: transparent;
   padding: 0;
@@ -99,7 +99,7 @@
   font-weight: 500;
 }
 
-.fuyu-markdown blockquote {
+.fuwa-markdown blockquote {
   margin: 0.85em 0;
   padding: 0.5rem 0.9rem;
   border-inline-start: 3px solid var(--mustard);
@@ -108,23 +108,23 @@
   font-style: normal;
 }
 
-.fuyu-markdown blockquote p:first-of-type::before,
-.fuyu-markdown blockquote p:last-of-type::after {
+.fuwa-markdown blockquote p:first-of-type::before,
+.fuwa-markdown blockquote p:last-of-type::after {
   content: none;
 }
 
-.fuyu-markdown ul,
-.fuyu-markdown ol {
+.fuwa-markdown ul,
+.fuwa-markdown ol {
   margin: 0.65em 0;
   padding-inline-start: 1.35rem;
 }
 
-.fuyu-markdown li {
+.fuwa-markdown li {
   margin-top: 0.3em;
   margin-bottom: 0.3em;
 }
 
-.fuyu-markdown table {
+.fuwa-markdown table {
   display: block;
   width: 100%;
   overflow-x: auto;
@@ -132,13 +132,13 @@
   font-size: 0.84rem;
 }
 
-.fuyu-markdown th,
-.fuyu-markdown td {
+.fuwa-markdown th,
+.fuwa-markdown td {
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--border-subtle);
 }
 
-.fuyu-markdown th {
+.fuwa-markdown th {
   background: var(--surface);
   font-weight: 700;
 }

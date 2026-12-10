@@ -10,7 +10,7 @@
 </script>
 
 <svelte:head>
-  <title>Materi Global - Fuyu Admin</title>
+  <title>Materi Global - Fuwa Admin</title>
 </svelte:head>
 
 <Card class="flex flex-col items-start gap-5 p-6 md:p-8">

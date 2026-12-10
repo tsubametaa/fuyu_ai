@@ -403,7 +403,7 @@ func (h *AdminHandler) ExportChats(c *gin.Context) {
 		return
 	}
 
-	filename := fmt.Sprintf("fuyu-ai-chat-history-%s-%s.json", scope, now.Format("2006-01-02"))
+	filename := fmt.Sprintf("fuwa-ai-chat-history-%s-%s.json", scope, now.Format("2006-01-02"))
 	extraHeaders := map[string]string{
 		"Content-Disposition": fmt.Sprintf(`attachment; filename="%s"`, filename),
 		"Cache-Control":       "no-store",

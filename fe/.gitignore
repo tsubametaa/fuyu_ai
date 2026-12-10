@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 build/
+src/lib/assets/
 
 # Editor directories and files
 .vscode/*

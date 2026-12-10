@@ -42,7 +42,7 @@
     ? 'Deep Think aktif (Mode Terstruktur). Klik untuk matikan.'
     : 'Aktifkan Deep Think (Mode Terstruktur)'}
   title={active
-    ? 'Deep Think aktif: FUYU membimbing bertahap langkah demi langkah'
+    ? 'Deep Think aktif: FUWA membimbing bertahap langkah demi langkah'
     : 'Aktifkan Deep Think (Mode Terstruktur)'}
   {disabled}
   onclick={handleClick}

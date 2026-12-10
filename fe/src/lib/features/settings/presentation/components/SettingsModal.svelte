@@ -91,7 +91,7 @@
               Pengaturan & Preferensi
             </h2>
             <p class="text-[10.5px] md:text-[11px] text-muted">
-              Personalisasi jawaban FUYU AI, tema visual, dan profil akun
+              Personalisasi jawaban FUWA AI, tema visual, dan profil akun
             </p>
           </div>
         </div>
@@ -150,7 +150,7 @@
             role={userRole}
           />
         {:else if currentTab === "help"}
-          <HelpTab />
+          <HelpTab oncloseparent={onclose} />
         {:else}
           <GeneralSettingsTab />
         {/if}

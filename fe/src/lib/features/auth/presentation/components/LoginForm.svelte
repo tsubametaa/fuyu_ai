@@ -2,7 +2,7 @@
   import { AlertCircle, Eye, EyeOff, Loader2, LogIn } from '@lucide/svelte';
   import { cubicOut } from 'svelte/easing';
   import { fly, slide } from 'svelte/transition';
-  import { Button, Card, Input, FuyuMark } from '$lib/shared/ui';
+  import { Button, Card, Input, FuwaMark } from '$lib/shared/ui';
 
   interface Props {
     usernameOrEmail: string;
@@ -41,16 +41,16 @@
   <!-- CardHeader (shadcn/ui pattern) -->
   <div data-slot="card-header" class="flex flex-col gap-2">
     <div class="flex items-center gap-2">
-      <FuyuMark size="sm" />
+      <FuwaMark size="sm" />
       <span class="text-sm font-extrabold tracking-tight text-ink">
-        FUYU <span class="text-primary">AI</span>
+        FUWA <span class="text-primary">AI</span>
       </span>
     </div>
     <h1 class="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
       Masuk ke Akun
     </h1>
     <p class="text-xs leading-relaxed font-medium text-muted sm:text-[13px]">
-      Masukkan nama pengguna atau NIS untuk mengakses ruang belajar FUYU AI.
+      Masukkan nama pengguna atau NIS untuk mengakses ruang belajar FUWA AI.
     </p>
   </div>
 

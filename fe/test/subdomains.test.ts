@@ -17,50 +17,50 @@ describe('subdomain routing config', () => {
     assert.equal(resolveSiteFromHostname('chat.utaaa.io'), 'chat');
     assert.equal(resolveSiteFromHostname('admin.utaaa.io'), null);
     assert.equal(resolveSiteFromHostname('auth.utaaa.io'), null);
-    assert.equal(resolveSiteFromHostname('fuyu.ai.id'), 'home');
-    assert.equal(resolveSiteFromHostname('www.fuyu.ai.id'), 'home');
-    assert.equal(resolveSiteFromHostname('chat.fuyu.ai.id'), 'chat');
-    assert.equal(resolveSiteFromHostname('admin.fuyu.ai.id'), 'admin');
-    assert.equal(resolveSiteFromHostname('auth.fuyu.ai.id'), 'auth');
-    assert.equal(resolveSiteFromHostname('fuyu.localhost'), 'home');
-    assert.equal(resolveSiteFromHostname('chat.fuyu.localhost'), 'chat');
-    assert.equal(resolveSiteFromHostname('admin.fuyu.localhost'), 'admin');
-    assert.equal(resolveSiteFromHostname('auth.fuyu.localhost'), 'auth');
+    assert.equal(resolveSiteFromHostname('fuwa.ai.id'), 'home');
+    assert.equal(resolveSiteFromHostname('www.fuwa.ai.id'), 'home');
+    assert.equal(resolveSiteFromHostname('chat.fuwa.ai.id'), 'chat');
+    assert.equal(resolveSiteFromHostname('admin.fuwa.ai.id'), 'admin');
+    assert.equal(resolveSiteFromHostname('auth.fuwa.ai.id'), 'auth');
+    assert.equal(resolveSiteFromHostname('fuwa.localhost'), 'home');
+    assert.equal(resolveSiteFromHostname('chat.fuwa.localhost'), 'chat');
+    assert.equal(resolveSiteFromHostname('admin.fuwa.localhost'), 'admin');
+    assert.equal(resolveSiteFromHostname('auth.fuwa.localhost'), 'auth');
     assert.equal(resolveSiteFromHostname('localhost'), null);
     assert.equal(resolveSiteFromHostname('127.0.0.1'), null);
   });
 
   it('reroutes root and nested paths per subdomain without mutating assets or api', () => {
     assert.equal(
-      resolveSubdomainPathname(new URL('https://fuyu.ai.id/')),
+      resolveSubdomainPathname(new URL('https://fuwa.ai.id/')),
       '/home',
     );
     assert.equal(
-      resolveSubdomainPathname(new URL('https://auth.fuyu.ai.id/')),
+      resolveSubdomainPathname(new URL('https://auth.fuwa.ai.id/')),
       '/login',
     );
     assert.equal(
-      resolveSubdomainPathname(new URL('https://chat.fuyu.ai.id/')),
+      resolveSubdomainPathname(new URL('https://chat.fuwa.ai.id/')),
       '/chat',
     );
     assert.equal(
-      resolveSubdomainPathname(new URL('https://chat.fuyu.ai.id/chat/room-1')),
+      resolveSubdomainPathname(new URL('https://chat.fuwa.ai.id/chat/room-1')),
       undefined,
     );
     assert.equal(
-      resolveSubdomainPathname(new URL('https://admin.fuyu.ai.id/')),
+      resolveSubdomainPathname(new URL('https://admin.fuwa.ai.id/')),
       '/admin',
     );
     assert.equal(
-      resolveSubdomainPathname(new URL('https://admin.fuyu.ai.id/materi')),
+      resolveSubdomainPathname(new URL('https://admin.fuwa.ai.id/materi')),
       '/admin/materi',
     );
     assert.equal(
-      resolveSubdomainPathname(new URL('https://auth.fuyu.ai.id/api/v1/health')),
+      resolveSubdomainPathname(new URL('https://auth.fuwa.ai.id/api/v1/health')),
       undefined,
     );
     assert.equal(
-      resolveSubdomainPathname(new URL('https://admin.fuyu.ai.id/favicon.svg')),
+      resolveSubdomainPathname(new URL('https://admin.fuwa.ai.id/favicon.svg')),
       undefined,
     );
     assert.equal(
@@ -99,47 +99,47 @@ describe('subdomain routing config', () => {
       'https://ai.utaaa.io/admin/materi',
     );
     assert.equal(
-      resolveCanonicalRedirect(new URL('https://fuyu.ai.id/')),
+      resolveCanonicalRedirect(new URL('https://fuwa.ai.id/')),
       null,
     );
     assert.equal(
-      resolveCanonicalRedirect(new URL('https://auth.fuyu.ai.id/')),
+      resolveCanonicalRedirect(new URL('https://auth.fuwa.ai.id/')),
       null,
     );
     assert.equal(
-      resolveCanonicalRedirect(new URL('https://auth.fuyu.ai.id/login?expired=true')),
+      resolveCanonicalRedirect(new URL('https://auth.fuwa.ai.id/login?expired=true')),
       '/?expired=true',
     );
     assert.equal(
-      resolveCanonicalRedirect(new URL('https://auth.fuyu.ai.id/chat/demo-1')),
-      'https://chat.fuyu.ai.id/chat/demo-1',
+      resolveCanonicalRedirect(new URL('https://auth.fuwa.ai.id/chat/demo-1')),
+      'https://chat.fuwa.ai.id/chat/demo-1',
     );
     assert.equal(
-      resolveCanonicalRedirect(new URL('https://fuyu.ai.id/home')),
+      resolveCanonicalRedirect(new URL('https://fuwa.ai.id/home')),
       '/',
     );
     assert.equal(
-      resolveCanonicalRedirect(new URL('https://fuyu.ai.id/chat')),
-      'https://chat.fuyu.ai.id/',
+      resolveCanonicalRedirect(new URL('https://fuwa.ai.id/chat')),
+      'https://chat.fuwa.ai.id/',
     );
     assert.equal(
-      resolveCanonicalRedirect(new URL('https://fuyu.ai.id/login')),
-      'https://auth.fuyu.ai.id/?next=https%3A%2F%2Fchat.fuyu.ai.id%2F',
+      resolveCanonicalRedirect(new URL('https://fuwa.ai.id/login')),
+      'https://auth.fuwa.ai.id/?next=https%3A%2F%2Fchat.fuwa.ai.id%2F',
     );
     assert.equal(
-      resolveCanonicalRedirect(new URL('https://chat.fuyu.ai.id/login?expired=true')),
-      'https://auth.fuyu.ai.id/?expired=true&next=https%3A%2F%2Fchat.fuyu.ai.id%2F',
+      resolveCanonicalRedirect(new URL('https://chat.fuwa.ai.id/login?expired=true')),
+      'https://auth.fuwa.ai.id/?expired=true&next=https%3A%2F%2Fchat.fuwa.ai.id%2F',
     );
     assert.equal(
-      resolveCanonicalRedirect(new URL('https://admin.fuyu.ai.id/login')),
-      'https://auth.fuyu.ai.id/?next=https%3A%2F%2Fadmin.fuyu.ai.id%2F',
+      resolveCanonicalRedirect(new URL('https://admin.fuwa.ai.id/login')),
+      'https://auth.fuwa.ai.id/?next=https%3A%2F%2Fadmin.fuwa.ai.id%2F',
     );
     assert.equal(
-      resolveCanonicalRedirect(new URL('https://chat.fuyu.ai.id/admin/materi')),
-      'https://admin.fuyu.ai.id/materi',
+      resolveCanonicalRedirect(new URL('https://chat.fuwa.ai.id/admin/materi')),
+      'https://admin.fuwa.ai.id/materi',
     );
     assert.equal(
-      resolveCanonicalRedirect(new URL('https://admin.fuyu.ai.id/admin/audit')),
+      resolveCanonicalRedirect(new URL('https://admin.fuwa.ai.id/admin/audit')),
       '/audit',
     );
     assert.equal(
@@ -159,19 +159,19 @@ describe('subdomain routing config', () => {
       'https://ai.utaaa.io/auth?next=https%3A%2F%2Fchat.utaaa.io%2Fchat%2Froom-1',
     );
 
-    const prodHome = new URL('https://fuyu.ai.id/');
-    assert.equal(buildSiteUrl('chat', prodHome), 'https://chat.fuyu.ai.id/');
-    assert.equal(buildSiteUrl('admin', prodHome), 'https://admin.fuyu.ai.id/');
-    assert.equal(buildSiteUrl('auth', prodHome), 'https://auth.fuyu.ai.id/');
+    const prodHome = new URL('https://fuwa.ai.id/');
+    assert.equal(buildSiteUrl('chat', prodHome), 'https://chat.fuwa.ai.id/');
+    assert.equal(buildSiteUrl('admin', prodHome), 'https://admin.fuwa.ai.id/');
+    assert.equal(buildSiteUrl('auth', prodHome), 'https://auth.fuwa.ai.id/');
     assert.equal(
-      buildAuthLoginUrl(prodHome, 'https://admin.fuyu.ai.id/materi'),
-      'https://auth.fuyu.ai.id/?next=https%3A%2F%2Fadmin.fuyu.ai.id%2Fmateri',
+      buildAuthLoginUrl(prodHome, 'https://admin.fuwa.ai.id/materi'),
+      'https://auth.fuwa.ai.id/?next=https%3A%2F%2Fadmin.fuwa.ai.id%2Fmateri',
     );
 
-    const localSub = new URL('http://chat.fuyu.localhost:1234/');
+    const localSub = new URL('http://chat.fuwa.localhost:1234/');
     assert.equal(
       buildSiteUrl('auth', localSub),
-      'http://auth.fuyu.localhost:1234/',
+      'http://auth.fuwa.localhost:1234/',
     );
 
     const plainLocal = new URL('http://localhost:1234/');
@@ -183,7 +183,7 @@ describe('subdomain routing config', () => {
     );
 
     assert.equal(
-      buildSitePath('admin', new URL('https://admin.fuyu.ai.id/'), '/materi'),
+      buildSitePath('admin', new URL('https://admin.fuwa.ai.id/'), '/materi'),
       '/materi',
     );
     assert.equal(
@@ -225,10 +225,10 @@ describe('subdomain routing config', () => {
     );
     assert.equal(
       resolveSafePostLoginTarget(
-        new URL('https://auth.fuyu.ai.id/?next=https%3A%2F%2Fadmin.fuyu.ai.id%2Fmateri'),
+        new URL('https://auth.fuwa.ai.id/?next=https%3A%2F%2Fadmin.fuwa.ai.id%2Fmateri'),
         'teacher',
       ),
-      'https://admin.fuyu.ai.id/materi',
+      'https://admin.fuwa.ai.id/materi',
     );
     assert.equal(
       resolveSafePostLoginTarget(
@@ -241,10 +241,10 @@ describe('subdomain routing config', () => {
     // Student cannot be redirected to admin even if next points to /admin
     assert.equal(
       resolveSafePostLoginTarget(
-        new URL('https://auth.fuyu.ai.id/?next=https%3A%2F%2Fadmin.fuyu.ai.id%2Fmateri'),
+        new URL('https://auth.fuwa.ai.id/?next=https%3A%2F%2Fadmin.fuwa.ai.id%2Fmateri'),
         'student',
       ),
-      'https://chat.fuyu.ai.id/',
+      'https://chat.fuwa.ai.id/',
     );
     assert.equal(
       resolveSafePostLoginTarget(
@@ -255,28 +255,28 @@ describe('subdomain routing config', () => {
     );
     assert.equal(
       resolveSafePostLoginTarget(
-        new URL('https://auth.fuyu.ai.id/?next=https%3A%2F%2Fevil.example%2Fphish'),
+        new URL('https://auth.fuwa.ai.id/?next=https%3A%2F%2Fevil.example%2Fphish'),
         'student',
       ),
-      'https://chat.fuyu.ai.id/',
+      'https://chat.fuwa.ai.id/',
     );
     assert.equal(
       resolveSafePostLoginTarget(
-        new URL('https://auth.fuyu.ai.id/?next=//evil.example'),
+        new URL('https://auth.fuwa.ai.id/?next=//evil.example'),
         'teacher',
       ),
-      'https://admin.fuyu.ai.id/',
+      'https://admin.fuwa.ai.id/',
     );
     assert.equal(
       resolveSafePostLoginTarget(
-        new URL('https://auth.fuyu.ai.id/?next=https%3A%2F%2Fauth.fuyu.ai.id%2F'),
+        new URL('https://auth.fuwa.ai.id/?next=https%3A%2F%2Fauth.fuwa.ai.id%2F'),
         'student',
       ),
-      'https://chat.fuyu.ai.id/',
+      'https://chat.fuwa.ai.id/',
     );
     assert.equal(
-      resolveSafePostLoginTarget(new URL('https://auth.fuyu.ai.id/'), 'guru'),
-      'https://admin.fuyu.ai.id/',
+      resolveSafePostLoginTarget(new URL('https://auth.fuwa.ai.id/'), 'guru'),
+      'https://admin.fuwa.ai.id/',
     );
     assert.equal(
       resolveSafePostLoginTarget(

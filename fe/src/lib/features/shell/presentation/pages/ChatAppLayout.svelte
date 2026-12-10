@@ -10,6 +10,7 @@
     DeleteDialog,
     RenameDialog,
   } from '$lib/features/conversations';
+  import { GuideModal, guideModalController } from '$lib/features/guide';
   import { SettingsModal, type SettingsTab } from '$lib/features/settings';
   import AppShell from '../components/AppShell.svelte';
   import { drawerController } from '../state/drawer.svelte';
@@ -99,6 +100,17 @@
       ondelete={(conv) => conversationListController.openDelete(conv)}
       onclose={() => drawerController.closeDrawer()}
       oncollapse={() => drawerController.collapseDesktop()}
+      activeGuideTab={guideModalController.open
+        ? guideModalController.activeTab
+        : null}
+      onopenlibrary={() => {
+        drawerController.closeDrawer();
+        guideModalController.openLibrary();
+      }}
+      onopenmanual={() => {
+        drawerController.closeDrawer();
+        guideModalController.openManual();
+      }}
       onopensettings={(tab) => {
         settingsActiveTab = tab;
         settingsOpen = true;
@@ -135,3 +147,5 @@
   {userRole}
   onclose={() => (settingsOpen = false)}
 />
+
+<GuideModal />

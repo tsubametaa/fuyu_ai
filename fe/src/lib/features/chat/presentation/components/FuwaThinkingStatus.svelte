@@ -21,9 +21,9 @@
       return 'Tunggu ya…';
     }
     if (elapsedMs >= 2600 || hasSources || status === 'generating') {
-      return 'Fuyu lagi menyusun jawaban…';
+      return 'Fuwa lagi menyusun jawaban…';
     }
-    return 'Fuyu lagi berfikir…';
+    return 'Fuwa lagi berfikir…';
   });
 
   onMount(() => {
@@ -48,7 +48,7 @@
     {#key stageLabel}
       <span
         in:fly={{ y: 4, duration: 180, easing: cubicOut }}
-        class="fuyu-shimmer truncate text-sm font-semibold tracking-tight"
+        class="fuwa-shimmer truncate text-sm font-semibold tracking-tight"
       >
         {stageLabel}
       </span>

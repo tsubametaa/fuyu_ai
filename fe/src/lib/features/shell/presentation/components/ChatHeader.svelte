@@ -50,7 +50,7 @@
       <h1 class="truncate text-base font-bold text-ink md:text-lg" title={title}>
         {title}
       </h1>
-      <span class="text-xs font-semibold text-muted">FUYU AI</span>
+      <span class="text-xs font-semibold text-muted">FUWA AI</span>
     </div>
   </div>
 

@@ -27,7 +27,7 @@
 }
 
 /* Minimalist AI thinking text shimmer (inspired by shadcn-svelte shimmer utility) */
-@keyframes fuyu-text-shimmer {
+@keyframes fuwa-text-shimmer {
   0% {
     background-position: 100% 50%;
   }
@@ -36,7 +36,7 @@
   }
 }
 
-.fuyu-shimmer {
+.fuwa-shimmer {
   color: transparent;
   background-image: linear-gradient(
     110deg,
@@ -47,19 +47,19 @@
   background-size: 250% 100%;
   background-clip: text;
   -webkit-background-clip: text;
-  animation: fuyu-text-shimmer 1.9s linear infinite;
+  animation: fuwa-text-shimmer 1.9s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .motion-card,
   .motion-enter,
-  .fuyu-shimmer {
+  .fuwa-shimmer {
     animation: none !important;
     transition: none !important;
     transform: none !important;
   }
 
-  .fuyu-shimmer {
+  .fuwa-shimmer {
     color: var(--muted);
     background-image: none;
   }

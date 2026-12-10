@@ -28,3 +28,11 @@ body {
   outline: 2px solid var(--neo-border-color);
   outline-offset: 2px;
 }
+
+img,
+[data-protected-media] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}

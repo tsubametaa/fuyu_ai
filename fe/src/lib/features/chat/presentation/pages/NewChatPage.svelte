@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { goto } from '$app/navigation';
   import { authSessionController } from '$lib/features/auth';
   import { conversationListController } from '$lib/features/conversations';
+  import { guideModalController } from '$lib/features/guide';
   import { drawerController, ChatHeader } from '$lib/features/shell';
   import { ComposerController } from '../state/composer.svelte';
   import { roomStateController } from '../state/roomState.svelte';
@@ -11,10 +12,21 @@
   import MessageList from '../components/MessageList.svelte';
 
   const composer = new ComposerController();
+  let composerFocusTrigger = $state(0);
 
   const combinedError = $derived(
     composer.errorMessage ?? roomStateController.errorMessage,
   );
+
+  $effect(() => {
+    const pending = guideModalController.pendingPrompt;
+    if (!pending) return;
+    untrack(() => {
+      composer.setText(pending.text);
+      composerFocusTrigger += 1;
+      guideModalController.clearPendingPrompt();
+    });
+  });
 
   onMount(() => {
     composer.init();
@@ -57,7 +69,7 @@
 </script>
 
 <svelte:head>
-  <title>Percakapan Baru - FUYU AI</title>
+  <title>Percakapan Baru - FUWA AI</title>
 </svelte:head>
 
 <div class="flex h-full min-h-0 flex-col overflow-hidden">
@@ -74,7 +86,10 @@
     status={roomStateController.status}
     userScrolledUp={roomStateController.userScrolledUp}
     userName={authSessionController.user?.name}
-    onselectexample={(example) => composer.setText(example)}
+    onselectexample={(example) => {
+      composer.setText(example);
+      composerFocusTrigger += 1;
+    }}
     onscroll={(e) => roomStateController.onScroll(e.currentTarget as HTMLElement)}
     onscrolltobottom={() => {
       roomStateController.userScrolledUp = false;
@@ -88,6 +103,7 @@
     errorMessage={combinedError}
     isBusy={roomStateController.isBusy}
     canSubmit={composer.canSubmit}
+    focusTrigger={composerFocusTrigger}
     oninput={(v) => composer.setText(v)}
     ontoggledeepthink={() => composer.toggleDeepThink()}
     onfileselected={(files) => composer.addFiles(files)}

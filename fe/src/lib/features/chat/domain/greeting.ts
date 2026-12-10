@@ -11,6 +11,61 @@ export interface StarterPrompt {
   question: string;
 }
 
+export interface LibraryCtaCopy {
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+}
+
+export const LIBRARY_CTA_VARIANTS: LibraryCtaCopy[] = [
+  {
+    title: 'Lagi stuck atau bingung nanya apa? Kepoin isi Pustaka Fuwa dulu!',
+    subtitle:
+      'Ada 6 bab KKA, contoh prompt tinggal klik, plus cheat sheet biar jawaban Fuwa makin nyambung.',
+    ctaLabel: 'Kepoin Pustaka Fuwa',
+  },
+  {
+    title: 'Otak lagi buffering pas belajar KKA? Intip contekan topik dari Fuwa!',
+    subtitle:
+      'Dari logika ngoding sampai Machine Learning, pilih contoh pertanyaannya lalu langsung gas diskusi.',
+    ctaLabel: 'Intip Contekan Topik',
+  },
+  {
+    title: 'Nggak usah bingung mulai dari mana, Fuwa udah siapin daftarnya!',
+    subtitle:
+      'Buka Pustaka Materi buat lihat 6 bab KKA lengkap dan trik nanya biar jawaban AI makin ngena.',
+    ctaLabel: 'Lihat Daftar Materi',
+  },
+  {
+    title: 'Penasaran Fuwa sebenernya sepintar apa soal KKA? Cek di sini!',
+    subtitle:
+      'Semua kemampuan Fuwa, contoh pertanyaan siap klik, sampai panduan pakainya ngumpul di satu tempat.',
+    ctaLabel: 'Cek Kemampuan Fuwa',
+  },
+  {
+    title: 'Mau belajar KKA tanpa pusing mikirin pertanyaan? Tinggal klik aja!',
+    subtitle:
+      'Pustaka Fuwa punya contoh prompt dari level dasar, analogi santai, sampai latihan kuis singkat.',
+    ctaLabel: 'Pilih Contoh Prompt',
+  },
+  {
+    title: 'Lagi kejar paham sebelum kuis KKA? Spill dulu materi yang ada!',
+    subtitle:
+      'Jelajahi 6 bab utama KKA plus panduan Deep Think biar belajarmu makin terarah dan sat-set.',
+    ctaLabel: 'Spill Pustaka Materi',
+  },
+];
+
+export function pickNextLibraryCtaIndex(lastIndex: number | null): number {
+  const total = LIBRARY_CTA_VARIANTS.length;
+  if (total <= 1) return 0;
+  let next = Math.floor(Math.random() * total);
+  if (lastIndex !== null && next === lastIndex) {
+    next = (next + 1 + Math.floor(Math.random() * (total - 1))) % total;
+  }
+  return next;
+}
+
 const COMMON_NAME_PREFIXES = new Set([
   'muhammad',
   'muhamad',
@@ -75,7 +130,7 @@ export function getTimeGreeting(date: Date = new Date()): TimeGreeting {
       period: 'morning',
       salutation: 'Selamat pagi',
       subtitle:
-        'Awali hari dengan ide segar. Konsep KKA mana yang mau kita bedah bareng FUYU AI?',
+        'Awali hari dengan ide segar. Konsep KKA mana yang mau kita bedah bareng FUWA AI?',
     };
   }
 
@@ -101,6 +156,6 @@ export function getTimeGreeting(date: Date = new Date()): TimeGreeting {
     period: 'night',
     salutation: 'Selamat malam',
     subtitle:
-      'Belajar santai malam ini? Ceritakan pertanyaanmu, FUYU AI siap bantu pelan-pelan.',
+      'Belajar santai malam ini? Ceritakan pertanyaanmu, FUWA AI siap bantu pelan-pelan.',
   };
 }

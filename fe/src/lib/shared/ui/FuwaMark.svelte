@@ -38,7 +38,7 @@
 </script>
 
 <span
-  data-slot="fuyu-mark"
+  data-slot="fuwa-mark"
   aria-hidden={ariaHidden ? 'true' : undefined}
   class="inline-flex shrink-0 items-center justify-center {boxSizes[size]} {variantClasses[variant]} {className}"
 >

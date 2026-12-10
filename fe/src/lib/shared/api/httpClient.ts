@@ -41,7 +41,7 @@ export class ApiError extends Error {
 function resolveSharedCookieDomain(hostname: string): string | null {
   const host = hostname.trim().toLowerCase();
   if (host === 'utaaa.io' || host.endsWith('.utaaa.io')) return '.utaaa.io';
-  if (host === 'fuyu.ai.id' || host.endsWith('.fuyu.ai.id')) return '.fuyu.ai.id';
+  if (host === 'fuwa.ai.id' || host.endsWith('.fuwa.ai.id')) return '.fuwa.ai.id';
   return null;
 }
 
