@@ -111,19 +111,21 @@ export class AdminChatsController {
     }
   }
 
-  async exportJson(scope: 'students' | 'all' = 'students'): Promise<void> {
-    if (this.exporting) return;
+  async exportJson(scope: 'students' | 'all' = 'students'): Promise<boolean> {
+    if (this.exporting) return false;
     this.exporting = true;
     this.errorMessage = null;
     this.statusBanner = null;
     try {
       const { filename } = await exportAdminChatsJson(scope);
       this.statusBanner = `Seluruh riwayat chat berhasil diekspor ke ${filename}.`;
+      return true;
     } catch (err) {
       this.errorMessage =
         err instanceof Error
           ? err.message
           : 'Gagal mengekspor riwayat chat ke JSON.';
+      return false;
     } finally {
       this.exporting = false;
     }

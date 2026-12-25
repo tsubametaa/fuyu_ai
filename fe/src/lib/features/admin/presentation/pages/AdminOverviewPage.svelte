@@ -41,21 +41,21 @@
   <title>Ringkasan Analitik AI - Admin FUWA</title>
 </svelte:head>
 
-<div class="flex flex-col gap-5">
+<div class="flex flex-col gap-6">
   <!-- Header & Filter Periode -->
-  <Card class="flex flex-wrap items-center justify-between gap-4 p-5">
-    <div>
+  <Card class="flex flex-wrap items-center justify-between gap-4 p-4 md:p-6">
+    <div class="flex flex-col gap-2">
       <h2 class="text-lg font-extrabold text-ink md:text-xl">
         Ringkasan Penggunaan FUWA AI
       </h2>
-      <p class="mt-0.5 text-xs font-medium text-muted">
+      <p class="text-xs font-medium text-muted">
         Pantau tren pertanyaan siswa, perbandingan keaktifan antar kelas, dan topik KKA paling banyak ditanyakan.
       </p>
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
       <div
-        class="inline-flex rounded-xl border-2 border-line bg-surface-soft p-0.5"
+        class="inline-flex gap-2 rounded-xl border-2 border-line bg-surface-soft p-1"
         role="group"
         aria-label="Rentang waktu grafik"
       >
@@ -63,7 +63,7 @@
           <button
             type="button"
             disabled={ctrl.loading}
-            class="rounded-lg px-2.5 py-1 text-xs font-extrabold transition {ctrl.days === d
+            class="min-h-12 rounded-lg px-4 py-2 text-xs font-extrabold transition {ctrl.days === d
               ? 'bg-mustard text-on-mustard shadow-[1.5px_1.5px_0px_var(--neo-shadow-color)]'
               : 'text-muted hover:text-ink'}"
             onclick={() => ctrl.setDays(d)}
@@ -74,14 +74,14 @@
       </div>
 
       <div
-        class="inline-flex rounded-xl border-2 border-line bg-surface-soft p-0.5"
+        class="inline-flex gap-2 rounded-xl border-2 border-line bg-surface-soft p-1"
         role="group"
         aria-label="Filter akun"
       >
         <button
           type="button"
           disabled={ctrl.loading}
-          class="rounded-lg px-2.5 py-1 text-xs font-extrabold transition {ctrl.scope ===
+          class="min-h-12 rounded-lg px-4 py-2 text-xs font-extrabold transition {ctrl.scope ===
           'students'
             ? 'bg-primary text-on-primary shadow-[1.5px_1.5px_0px_var(--neo-shadow-color)]'
             : 'text-muted hover:text-ink'}"
@@ -92,7 +92,7 @@
         <button
           type="button"
           disabled={ctrl.loading}
-          class="rounded-lg px-2.5 py-1 text-xs font-extrabold transition {ctrl.scope === 'all'
+          class="min-h-12 rounded-lg px-4 py-2 text-xs font-extrabold transition {ctrl.scope === 'all'
             ? 'bg-primary text-on-primary shadow-[1.5px_1.5px_0px_var(--neo-shadow-color)]'
             : 'text-muted hover:text-ink'}"
           onclick={() => ctrl.setScope('all')}
@@ -120,8 +120,8 @@
   {/if}
 
   <!-- KPI Metrik Nyata -->
-  <div class="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
-    <Card class="flex flex-col gap-1 p-4">
+  <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <Card class="flex flex-col gap-2 p-4">
       <div class="flex items-center justify-between text-xs font-bold text-muted">
         <span>Total Pertanyaan</span>
         <MessageSquareText class="h-4 w-4 text-primary" aria-hidden="true" />
@@ -134,7 +134,7 @@
       </p>
     </Card>
 
-    <Card class="flex flex-col gap-1 p-4">
+    <Card class="flex flex-col gap-2 p-4">
       <div class="flex items-center justify-between text-xs font-bold text-muted">
         <span>Siswa Aktif Bertanya</span>
         <Users class="h-4 w-4 text-primary" aria-hidden="true" />
@@ -152,7 +152,7 @@
       </p>
     </Card>
 
-    <Card class="flex flex-col gap-1 p-4">
+    <Card class="flex flex-col gap-2 p-4">
       <div class="flex items-center justify-between text-xs font-bold text-muted">
         <span>Penggunaan Deep Think</span>
         <Brain class="h-4 w-4 text-mustard" aria-hidden="true" />
@@ -167,7 +167,7 @@
       </p>
     </Card>
 
-    <Card class="flex flex-col gap-1 p-4">
+    <Card class="flex flex-col gap-2 p-4">
       <div class="flex items-center justify-between text-xs font-bold text-muted">
         <span>Topik Paling Populer</span>
         <Flame class="h-4 w-4 text-mustard" aria-hidden="true" />
@@ -182,7 +182,7 @@
   </div>
 
   <!-- Grafik Tren Harian & Perbandingan Kelas -->
-  <div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
+  <div class="grid grid-cols-1 gap-6 xl:grid-cols-12">
     <div class="xl:col-span-7">
       <UsageTimelineChart
         points={ctrl.data?.dailyUsage ?? []}
@@ -207,13 +207,13 @@
   />
 
   <!-- Akses Cepat Modul Admin -->
-  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
     {#each quickModules as item}
       <a
         href={item.href}
-        class="neo-control flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-left transition hover:bg-surface-soft"
+        class="neo-control flex min-h-12 items-center justify-between gap-2 rounded-xl bg-surface p-4 text-left transition hover:bg-surface-soft"
       >
-        <div class="flex min-w-0 items-center gap-2.5">
+        <div class="flex min-w-0 items-center gap-2">
           <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-line bg-surface-soft text-ink">
             {#if item.id === 'students'}
               <Users class="h-4 w-4" aria-hidden="true" />

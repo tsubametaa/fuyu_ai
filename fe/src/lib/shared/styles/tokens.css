@@ -3,6 +3,13 @@ html[data-theme="light"] {
   color-scheme: light;
   --radius: 0.875rem;
 
+  /* Spacing System (8 / 16 / 24 + 48px Touch Target — shadcn/ui --card-spacing) */
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --touch-target: 3rem;
+  --card-spacing: var(--space-md);
+
   /* FUWA AI Surface & Brand Tokens (Light Mode — Hijau Sage & Mustard) */
   --background: #fbfbf9;
   --surface: #ffffff;
@@ -20,6 +27,7 @@ html[data-theme="light"] {
   --muted: #536259;
   --border: #1a201c;
   --border-subtle: #d3ded7;
+  --skeleton: #dde5e0;
   --danger: #d9383a;
 
   /* shadcn/ui Semantic Token Pairs */
@@ -51,6 +59,26 @@ html[data-theme="light"] {
   --clay-out: var(--neo-shadow);
   --clay-in: none;
   --clay-mustard-out: var(--neo-shadow);
+
+  /* Sakuga VFX Select & Button Tokens (Light Mode — Hijau Sage) */
+  --sk-card: var(--surface);
+  --sk-ink: var(--text);
+  --sk-dim: var(--muted);
+  --sk-soft: var(--border-subtle);
+  --sk-pri: var(--primary);
+  --sk-pri-ink: var(--on-primary);
+  --sk-acc: var(--primary);
+  --sk-track: var(--border-subtle);
+  --sk-r: 0.75rem;
+  --sk-bw: var(--neo-border-width);
+  --sk-sh: var(--neo-shadow);
+  --sk-btn-line: var(--primary);
+  --sk-btn-sh: 4px 4px 0px var(--sage);
+  --sk-alt-line: var(--muted);
+  --sk-alt-sh: 3px 3px 0px var(--border-subtle);
+  --sk-on-pri: var(--on-primary);
+  --sk-opt-hover: var(--surface-soft);
+  --sk-opt-selected-hover: color-mix(in srgb, var(--border-subtle) 85%, var(--primary) 15%);
 }
 
 html[data-theme="dark"] {
@@ -74,6 +102,7 @@ html[data-theme="dark"] {
   --muted: #a4b4ab;
   --border: #4a5d52;
   --border-subtle: #2b3931;
+  --skeleton: #2f3f37;
   --danger: #ffb4ab;
 
   /* shadcn/ui Semantic Token Pairs */
@@ -105,4 +134,24 @@ html[data-theme="dark"] {
   --clay-out: var(--neo-shadow);
   --clay-in: none;
   --clay-mustard-out: var(--neo-shadow);
+
+  /* Sakuga VFX Select & Button Tokens (Dark Mode — Hijau Sage) */
+  --sk-card: var(--surface);
+  --sk-ink: var(--text);
+  --sk-dim: var(--muted);
+  --sk-soft: #2e4038;
+  --sk-pri: var(--primary);
+  --sk-pri-ink: var(--on-primary);
+  --sk-acc: var(--primary);
+  --sk-track: var(--border-subtle);
+  --sk-r: 0.75rem;
+  --sk-bw: var(--neo-border-width);
+  --sk-sh: var(--neo-shadow);
+  --sk-btn-line: var(--primary);
+  --sk-btn-sh: var(--neo-shadow);
+  --sk-alt-line: var(--neo-border-color);
+  --sk-alt-sh: var(--neo-shadow-sm);
+  --sk-on-pri: var(--on-primary);
+  --sk-opt-hover: var(--surface-soft);
+  --sk-opt-selected-hover: color-mix(in srgb, var(--sk-soft) 84%, var(--primary) 16%);
 }

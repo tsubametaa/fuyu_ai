@@ -80,12 +80,26 @@ export class ApiAuthGateway implements AuthGateway {
     if (!token) return null;
 
     try {
-      const res = await apiRequest<{ user: BackendUserDto }>('/auth/me');
-      const user = mapBackendUser(res.user);
+      const res = await apiRequest<{ user?: BackendUserDto } | BackendUserDto>(
+        '/auth/me',
+      );
+      const rawUser =
+        res && typeof res === 'object' && 'user' in res && res.user
+          ? res.user
+          : (res as BackendUserDto);
+      if (!rawUser || !rawUser.id) {
+        return getStoredUserJson<User>();
+      }
+      const user = mapBackendUser(rawUser);
       setStoredUserJson(user);
       return user;
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
+        // Ignore stale 401 if a newer login token was stored while this request was in flight
+        const currentToken = getStoredToken();
+        if (currentToken && currentToken !== token) {
+          return getStoredUserJson<User>();
+        }
         clearAuthStorage();
         return null;
       }

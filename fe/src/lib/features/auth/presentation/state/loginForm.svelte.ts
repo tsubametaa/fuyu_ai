@@ -37,9 +37,11 @@ export class LoginFormController {
     return !usernameError && !passwordError;
   }
 
-  async submit(onSuccess: (user: User) => void): Promise<void> {
+  async submit(
+    onSuccess: (user: User) => void | Promise<void>,
+  ): Promise<boolean> {
     this.errorMessage = null;
-    if (!this.validate() || this.submitting) return;
+    if (!this.validate() || this.submitting) return false;
 
     this.submitting = true;
     try {
@@ -48,13 +50,15 @@ export class LoginFormController {
         this.password,
       );
       authSessionController.setUser(user);
-      onSuccess(user);
+      await onSuccess(user);
+      return true;
     } catch (err) {
       if (err instanceof Error) {
         this.errorMessage = err.message;
       } else {
         this.errorMessage = 'Terjadi kesalahan saat masuk. Coba lagi.';
       }
+      return false;
     } finally {
       this.submitting = false;
     }

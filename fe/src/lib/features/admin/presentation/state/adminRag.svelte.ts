@@ -23,10 +23,10 @@ export class AdminRagController {
     this.uploadResult = null;
   }
 
-  async submitGlobalUpload(): Promise<void> {
+  async submitGlobalUpload(): Promise<boolean> {
     if (!this.selectedFile || this.uploading) {
       this.uploadError = 'Pilih berkas materi terlebih dahulu.';
-      return;
+      return false;
     }
 
     this.uploading = true;
@@ -43,11 +43,13 @@ export class AdminRagController {
       this.selectedFile = null;
       this.sourceTitle = '';
       this.topic = '';
+      return true;
     } catch (err) {
       this.uploadError =
         err instanceof Error
           ? err.message
           : 'Gagal mengunggah dokumen kurikulum global.';
+      return false;
     } finally {
       this.uploading = false;
     }

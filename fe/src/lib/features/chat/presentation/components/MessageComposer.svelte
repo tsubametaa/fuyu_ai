@@ -1,12 +1,13 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import { AlertCircle, Paperclip, Send, Square, X } from '@lucide/svelte';
+  import { AlertCircle, Send, Square, X } from '@lucide/svelte';
   import type { Attachment } from '../../domain/attachment';
   import { MAX_MESSAGE_CHARACTERS } from '../../domain/generation';
   import {
     evaluateNextMultilineState,
     syncTextareaHeight,
   } from '../state/composerLayout';
+  import AttachButton from './AttachButton.svelte';
   import AttachmentChip from './AttachmentChip.svelte';
   import DeepThinkToggle from './DeepThinkToggle.svelte';
 
@@ -53,6 +54,7 @@
   let containerEl: HTMLDivElement | undefined = $state();
   let textareaEl: HTMLTextAreaElement | undefined = $state();
   let fileInputEl: HTMLInputElement | undefined = $state();
+  let attachBtnRef = $state<{ pulseAttached: () => void } | null>(null);
   let isDragging = $state(false);
   let isMultilineText = $state(false);
   let inlineTextareaWidth = 0;
@@ -126,7 +128,7 @@
   function handleContainerClick(e: MouseEvent) {
     if (
       e.target !== textareaEl &&
-      !(e.target as HTMLElement).closest('button')
+      !(e.target as HTMLElement).closest('button, sakuga-button')
     ) {
       textareaEl?.focus();
     }
@@ -135,6 +137,7 @@
   function handleFileChange(e: Event) {
     const target = e.target as HTMLInputElement;
     if (target.files && target.files.length > 0) {
+      attachBtnRef?.pulseAttached();
       onfileselected?.(target.files);
       target.value = '';
     }
@@ -154,17 +157,18 @@
     e.preventDefault();
     isDragging = false;
     if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
+      attachBtnRef?.pulseAttached();
       onfileselected?.(e.dataTransfer.files);
     }
   }
 </script>
 
-<div class="w-full bg-transparent px-3 pb-3 pt-1 md:px-4 md:pb-4">
+<div class="w-full bg-transparent px-4 pb-4 pt-2 md:px-6 md:pb-6">
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-2">
     <!-- Pesan Peringatan Validasi Berkas -->
     {#if errorMessage}
       <div
-        class="neo-box-sm flex items-center justify-between rounded-xl border-2 border-danger bg-danger/10 px-3.5 py-2 text-xs font-semibold text-danger shadow-[2px_2px_0px_var(--neo-shadow-color)] animate-in fade-in duration-150"
+        class="neo-box-sm flex items-center justify-between gap-2 rounded-xl border-2 border-danger bg-danger/10 p-4 text-xs font-semibold text-danger shadow-[2px_2px_0px_var(--neo-shadow-color)] animate-in fade-in duration-150"
       >
         <div class="flex items-center gap-2">
           <AlertCircle class="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -173,11 +177,11 @@
         {#if onclearerror}
           <button
             type="button"
-            class="p-0.5 text-danger hover:opacity-75 transition"
+            class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-danger transition hover:opacity-75"
             onclick={onclearerror}
             aria-label="Tutup pesan peringatan"
           >
-            <X class="h-3.5 w-3.5" aria-hidden="true" />
+            <X class="h-4 w-4" aria-hidden="true" />
           </button>
         {/if}
       </div>
@@ -195,7 +199,7 @@
           ? 'border-line shadow-[4px_4px_0px_var(--neo-shadow-color)] ring-2 ring-mustard/25 dark:border-mustard/70 dark:ring-mustard/20'
           : 'border-line shadow-[4px_4px_0px_var(--neo-shadow-color)]'} {isExpanded
         ? 'p-0'
-        : 'px-2 py-1.5 sm:px-2.5 sm:py-2'}"
+        : 'p-2'}"
       role="presentation"
       onclick={handleContainerClick}
       ondragover={handleDragOver}
@@ -207,7 +211,7 @@
         <div
           data-slot="input-group-addon"
           data-align="block-start"
-          class="composer-attachments flex flex-wrap items-center gap-2 border-b-2 border-line/15 px-3 pb-2 pt-3 animate-in fade-in duration-150"
+          class="composer-attachments flex flex-wrap items-center gap-2 border-b-2 border-line/15 p-4 animate-in fade-in duration-150"
         >
           {#each attachments as att (att.id)}
             <AttachmentChip
@@ -222,8 +226,8 @@
       <!-- Area Teks Pesan (Tetap 1 elemen DOM agar fokus & kursor tidak reset saat morph) -->
       <div
         class="composer-input min-w-0 {isExpanded
-          ? 'border-b border-line/10 px-3.5 pb-1.5 pt-2.5'
-          : 'px-1'}"
+          ? 'border-b border-line/10 p-4'
+          : 'px-2'}"
       >
         <textarea
           bind:this={textareaEl}
@@ -253,23 +257,14 @@
         data-slot="input-group-addon"
         data-align={isExpanded ? 'block-end' : 'inline-start'}
         class="composer-left flex items-center gap-2 {isExpanded
-          ? 'pb-2.5 pl-3 pt-2'
+          ? 'p-2 pl-4'
           : ''}"
       >
-        <button
-          type="button"
-          class="inline-flex h-10 touch-manipulation items-center justify-center gap-1.5 rounded-xl border-2 border-line/35 bg-surface text-xs font-bold text-muted shadow-none transition active:translate-y-px hover:border-line hover:bg-mustard hover:text-on-mustard hover:shadow-[1.5px_1.5px_0px_var(--neo-shadow-color)] sm:h-9 {isExpanded
-            ? 'w-10 sm:w-auto sm:px-2.5'
-            : 'w-10 sm:w-9'}"
-          title="Lampirkan berkas (PDF, PPT, DOCX, TXT, MD - Maks. 10 MB)"
-          aria-label="Lampirkan berkas"
+        <AttachButton
+          bind:this={attachBtnRef}
+          expanded={isExpanded}
           onclick={() => fileInputEl?.click()}
-        >
-          <Paperclip class="h-4 w-4 shrink-0" aria-hidden="true" />
-          {#if isExpanded}
-            <span class="hidden sm:inline">Lampirkan</span>
-          {/if}
-        </button>
+        />
 
         <input
           bind:this={fileInputEl}
@@ -285,8 +280,8 @@
       <div
         data-slot="input-group-addon"
         data-align={isExpanded ? 'block-end' : 'inline-end'}
-        class="composer-right flex items-center gap-1.5 sm:gap-2 {isExpanded
-          ? 'pb-2.5 pr-3 pt-2'
+        class="composer-right flex items-center gap-2 {isExpanded
+          ? 'p-2 pr-4'
           : ''}"
       >
         {#if isExpanded || text.length > MAX_MESSAGE_CHARACTERS}
@@ -309,7 +304,7 @@
         {#if isBusy}
           <button
             type="button"
-            class="neo-control inline-flex h-10 w-10 touch-manipulation items-center justify-center rounded-xl border-2 border-line bg-danger text-white shadow-[2px_2px_0px_var(--neo-shadow-color)] transition hover:bg-danger/90 active:translate-y-px sm:h-9 sm:w-9"
+            class="neo-control inline-flex h-12 w-12 touch-manipulation items-center justify-center rounded-xl border-2 border-line bg-danger text-white shadow-[2px_2px_0px_var(--neo-shadow-color)] transition hover:bg-danger/90 active:translate-y-px"
             aria-label="Hentikan respons asisten"
             onclick={onstop}
           >
@@ -319,7 +314,7 @@
           <button
             type="button"
             disabled={!canSubmit}
-            class="inline-flex h-10 w-10 touch-manipulation items-center justify-center rounded-xl border-2 transition active:translate-y-px sm:h-9 sm:w-9 {canSubmit
+            class="inline-flex h-12 w-12 touch-manipulation items-center justify-center rounded-xl border-2 transition active:translate-y-px {canSubmit
               ? 'border-line bg-mustard text-on-mustard shadow-[2px_2px_0px_var(--neo-shadow-color)] hover:bg-mustard/90'
               : 'cursor-not-allowed border-line/25 bg-surface-soft text-muted/40 shadow-none'}"
             aria-label="Kirim pesan"

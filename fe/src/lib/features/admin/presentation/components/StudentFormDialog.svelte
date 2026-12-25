@@ -20,7 +20,7 @@
     saving: boolean;
     errorMessage: string | null;
     onclose: () => void;
-    onsubmit: (payload: CreateStudentPayload) => void;
+    onsubmit: (payload: CreateStudentPayload) => Promise<boolean> | boolean | void;
   }
 
   let {
@@ -40,6 +40,7 @@
   let password = $state("");
   let showPassword = $state(false);
   let localError = $state<string | null>(null);
+  let submitBtn = $state<{ done: (hold?: number) => void } | null>(null);
 
   const isEdit = $derived(student !== null);
   const dialogTitle = $derived(
@@ -66,7 +67,7 @@
     }
   });
 
-  function handleSubmit(event: SubmitEvent) {
+  async function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
     localError = null;
 
@@ -89,32 +90,33 @@
       return;
     }
 
-    onsubmit({
+    const ok = await onsubmit({
       fullName: cleanName,
       username: cleanUser,
       identifier: identifier.trim(),
       password,
       classId,
     });
+    if (ok) submitBtn?.done();
   }
 </script>
 
 <Dialog {open} title={dialogTitle} {onclose}>
   <form
     id="student-account-form"
-    class="flex flex-col gap-3.5"
+    class="flex flex-col gap-4"
     onsubmit={handleSubmit}
   >
     {#if localError || errorMessage}
       <p
         role="alert"
-        class="rounded-xl border-2 border-danger bg-danger/10 px-3.5 py-2 text-xs font-bold text-danger"
+        class="rounded-xl border-2 border-danger bg-danger/10 p-4 text-xs font-bold text-danger"
       >
         {localError ?? errorMessage}
       </p>
     {/if}
 
-    <div class="flex flex-col gap-1.5">
+    <div class="flex flex-col gap-2">
       <label for="student-fullname" class="text-xs font-bold text-ink">
         Nama Lengkap <span class="text-danger">*</span>
       </label>
@@ -127,8 +129,8 @@
       />
     </div>
 
-    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <div class="flex flex-col gap-1.5">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div class="flex flex-col gap-2">
         <label for="student-username" class="text-xs font-bold text-ink">
           Username Login <span class="text-danger">*</span>
         </label>
@@ -141,7 +143,7 @@
         />
       </div>
 
-      <div class="flex flex-col gap-1.5">
+      <div class="flex flex-col gap-2">
         <label for="student-identifier" class="text-xs font-bold text-ink">
           NIS / Identitas
         </label>
@@ -155,12 +157,13 @@
       </div>
     </div>
 
-    <div class="flex flex-col gap-1.5">
+    <div class="flex flex-col gap-2">
       <label for="student-class" class="text-xs font-bold text-ink">
         Kelas
       </label>
       <Select
         id="student-class"
+        name="classId"
         ariaLabel="Pilih kelas siswa"
         value={classId}
         options={classOptions}
@@ -170,36 +173,38 @@
       />
     </div>
 
-    <div class="flex flex-col gap-1.5">
+    <div class="flex flex-col gap-2">
       <label for="student-password" class="text-xs font-bold text-ink">
         {isEdit ? "Reset Kata Sandi (Opsional)" : "Kata Sandi Awal"}
         {#if !isEdit}<span class="text-danger">*</span>{/if}
       </label>
-      <div class="relative">
-        <Input
-          id="student-password"
-          type={showPassword ? "text" : "password"}
-          value={password}
-          placeholder={isEdit
-            ? "Kosongkan jika tidak ingin mengubah"
-            : "Minimal 4 karakter"}
-          class="pr-11"
-          disabled={saving}
-          oninput={(e) => (password = e.currentTarget.value)}
-        />
-        <button
-          type="button"
-          class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted hover:bg-surface-soft hover:text-ink"
-          aria-label={showPassword ? "Sembunyikan sandi" : "Lihat sandi"}
-          onclick={() => (showPassword = !showPassword)}
-        >
-          {#if showPassword}
-            <EyeOff class="h-4 w-4" aria-hidden="true" />
-          {:else}
-            <Eye class="h-4 w-4" aria-hidden="true" />
-          {/if}
-        </button>
-      </div>
+      <Input
+        id="student-password"
+        type={showPassword ? "text" : "password"}
+        value={password}
+        placeholder={isEdit
+          ? "Kosongkan jika tidak ingin mengubah"
+          : "Minimal 4 karakter"}
+        disabled={saving}
+        oninput={(e) => (password = e.currentTarget.value)}
+      >
+        {#snippet endAddon()}
+          <button
+            type="button"
+            data-slot="input-group-button"
+            data-size="icon-sm"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted shadow-none transition-colors hover:bg-surface-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus"
+            aria-label={showPassword ? "Sembunyikan sandi" : "Lihat sandi"}
+            onclick={() => (showPassword = !showPassword)}
+          >
+            {#if showPassword}
+              <EyeOff class="h-4 w-4" aria-hidden="true" />
+            {:else}
+              <Eye class="h-4 w-4" aria-hidden="true" />
+            {/if}
+          </button>
+        {/snippet}
+      </Input>
       {#if isEdit}
         <p class="text-[11px] font-medium text-muted">
           Isi kolom ini hanya jika ingin mereset kata sandi siswa.
@@ -213,6 +218,7 @@
       Batal
     </Button>
     <Button
+      bind:this={submitBtn}
       type="submit"
       form="student-account-form"
       variant="primary"

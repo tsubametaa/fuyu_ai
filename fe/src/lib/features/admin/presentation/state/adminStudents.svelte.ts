@@ -121,7 +121,7 @@ export class AdminStudentsController {
 
   async submitForm(
     payload: CreateStudentPayload | UpdateStudentPayload,
-  ): Promise<void> {
+  ): Promise<boolean> {
     this.saving = true;
     this.formError = null;
     this.statusBanner = null;
@@ -141,9 +141,11 @@ export class AdminStudentsController {
       this.formOpen = false;
       this.editingStudent = null;
       await this.load();
+      return true;
     } catch (err) {
       this.formError =
         err instanceof Error ? err.message : 'Gagal menyimpan akun siswa.';
+      return false;
     } finally {
       this.saving = false;
     }

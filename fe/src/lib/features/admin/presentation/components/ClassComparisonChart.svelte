@@ -1,6 +1,6 @@
 <script lang="ts">
   import { GraduationCap } from '@lucide/svelte';
-  import { Card } from '$lib/shared/ui';
+  import { Card, Skeleton } from '$lib/shared/ui';
   import type { ClassUsageItem } from '../../infrastructure/adminAnalyticsApi';
 
   interface Props {
@@ -37,8 +37,17 @@
   </div>
 
   {#if loading && classes.length === 0}
-    <div class="flex h-[228px] items-center justify-center rounded-xl border-2 border-dashed border-border-subtle bg-surface-soft text-xs font-bold text-muted">
-      Memuat perbandingan kelas…
+    <div class="flex h-[228px] flex-col justify-between gap-3 rounded-xl border-2 border-border-subtle bg-surface-soft/50 p-4" role="status" aria-live="polite">
+      <span class="sr-only">Memuat perbandingan kelas…</span>
+      {#each ['w-5/6', 'w-2/3', 'w-1/2', 'w-2/5'] as barWidth, idx (idx)}
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <Skeleton class="h-3.5 w-28" />
+            <Skeleton class="h-3.5 w-16" />
+          </div>
+          <Skeleton class="h-3 rounded-full {barWidth}" />
+        </div>
+      {/each}
     </div>
   {:else if classes.length === 0}
     <div class="flex h-[228px] flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border-subtle bg-surface-soft px-4 text-center">

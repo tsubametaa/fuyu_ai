@@ -3,7 +3,7 @@
   import { FileSearch, RefreshCw, Trash2 } from '@lucide/svelte';
   import { page } from '$app/state';
   import { buildSitePath } from '$lib/shared/config/subdomains';
-  import { Button, Card } from '$lib/shared/ui';
+  import { Button, Card, Skeleton } from '$lib/shared/ui';
   import { AdminRagController } from '../state/adminRag.svelte';
 
   const ctrl = new AdminRagController();
@@ -18,18 +18,18 @@
   <title>Audit Auto-Learn - Fuwa Admin</title>
 </svelte:head>
 
-<Card class="flex flex-col items-start gap-5 p-6 md:p-8">
-  <div class="flex w-full flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center gap-3">
-      <div class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-line bg-sage/30 text-ink shadow-[2px_2px_0px_var(--neo-shadow-color)]">
+<Card class="flex flex-col items-start gap-6 p-4 md:p-6">
+  <div class="flex w-full flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-4">
+      <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-sage/30 text-ink shadow-[2px_2px_0px_var(--neo-shadow-color)]">
         <FileSearch class="h-5 w-5" aria-hidden="true" />
       </div>
-      <div>
+      <div class="flex flex-col gap-2">
         <h2 class="text-xl font-extrabold text-ink">
           Audit Pengetahuan Auto-Learned
         </h2>
         <p class="text-xs font-medium text-muted">
-          Terhubung ke <code class="rounded bg-surface-soft px-1.5 py-0.5 font-mono text-ink">GET /api/v1/admin/rag/auto-learned</code>
+          Terhubung ke <code class="rounded bg-surface-soft px-2 py-0.5 font-mono text-ink">GET /api/v1/admin/rag/auto-learned</code>
         </p>
       </div>
     </div>
@@ -46,23 +46,35 @@
   </div>
 
   {#if ctrl.auditError}
-    <p class="rounded-xl border-2 border-danger bg-danger/10 px-3.5 py-2 text-xs font-bold text-danger">
+    <p class="rounded-xl border-2 border-danger bg-danger/10 p-4 text-xs font-bold text-danger">
       {ctrl.auditError}
     </p>
   {/if}
 
   {#if ctrl.loadingAudit}
-    <p class="text-sm font-bold text-muted">Memuat entri auto-learned dari server AI…</p>
+    <div class="flex w-full flex-col gap-4" role="status" aria-live="polite">
+      <span class="sr-only">Memuat entri auto-learned dari server AI…</span>
+      {#each [0, 1, 2] as idx (idx)}
+        <div class="flex flex-col justify-between gap-4 rounded-xl border-2 border-line/20 bg-surface-soft p-4 md:flex-row md:items-center">
+          <div class="flex flex-1 flex-col gap-2">
+            <Skeleton class="h-4 w-56" />
+            <Skeleton class="h-3 w-36" />
+            <Skeleton class="h-3.5 w-full max-w-xl" />
+          </div>
+          <Skeleton class="h-10 w-24 shrink-0 rounded-xl" />
+        </div>
+      {/each}
+    </div>
   {:else if ctrl.autoLearned.length === 0}
     <p class="text-sm font-medium text-muted">
       Belum ada catatan auto-learned yang tersimpan di korpus saat ini.
     </p>
   {:else}
-    <div class="flex w-full flex-col gap-3">
+    <div class="flex w-full flex-col gap-4">
       {#each ctrl.autoLearned as item (item.doc_id || item.id)}
         {@const docId = item.doc_id || item.id || ''}
-        <div class="flex flex-col justify-between gap-3 rounded-xl border-2 border-line bg-surface-soft p-4 md:flex-row md:items-center">
-          <div class="flex flex-col gap-1">
+        <div class="flex flex-col justify-between gap-4 rounded-xl border-2 border-line bg-surface-soft p-4 md:flex-row md:items-center">
+          <div class="flex flex-col gap-2">
             <span class="text-sm font-extrabold text-ink">
               {item.source_title || item.title || docId}
             </span>
@@ -91,7 +103,7 @@
 
   <a
     href={overviewHref}
-    class="neo-control inline-flex min-h-[44px] items-center bg-surface-soft px-4 py-2 text-sm font-bold text-ink hover:bg-surface"
+    class="neo-control inline-flex min-h-12 items-center bg-surface-soft px-4 py-2 text-sm font-bold text-ink hover:bg-surface"
   >
     Kembali ke Ringkasan
   </a>

@@ -26,6 +26,134 @@
   animation: motion-enter-up 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* shadcn/ui-compatible entrance utilities (no external tw-animate-css required) */
+@keyframes fuwa-animate-in {
+  from {
+    opacity: var(--fuwa-enter-opacity, 0);
+    transform: translate3d(0, var(--fuwa-enter-y, 4px), 0)
+      scale(var(--fuwa-enter-scale, 1));
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-in {
+  --fuwa-enter-opacity: 1;
+  --fuwa-enter-scale: 1;
+  --fuwa-enter-y: 0px;
+  animation: fuwa-animate-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fade-in {
+  --fuwa-enter-opacity: 0;
+  --fuwa-enter-y: 4px;
+}
+
+.fade-in-50 {
+  --fuwa-enter-opacity: 0;
+  --fuwa-enter-y: 6px;
+}
+
+.zoom-in-95 {
+  --fuwa-enter-scale: 0.95;
+}
+
+/* Keep pre-existing page/sidebar Sakuga FX behind opening modals (z-50) while above sidebar */
+html.sakuga-fx-behind-modal canvas.sakuga-fx {
+  z-index: 45 !important;
+}
+
+/* Native View Transitions API (same-document + cross-document subdomain navigation) */
+@view-transition {
+  navigation: auto;
+}
+
+.vt-progress {
+  view-transition-name: route-progress;
+}
+
+.vt-stage {
+  view-transition-name: page-stage;
+}
+
+@media (min-width: 1024px) {
+  .vt-sidebar {
+    view-transition-name: app-sidebar;
+  }
+}
+
+@keyframes fuwa-page-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.992);
+  }
+}
+
+@keyframes fuwa-page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fuwa-stage-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes fuwa-stage-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: fuwa-page-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: fuwa-page-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+::view-transition-old(page-stage) {
+  animation: fuwa-stage-out 160ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(page-stage) {
+  animation: fuwa-stage-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+::view-transition-group(app-sidebar) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-group(route-progress) {
+  animation: none;
+  z-index: 9999;
+}
+
 /* Minimalist AI thinking text shimmer (inspired by shadcn-svelte shimmer utility) */
 @keyframes fuwa-text-shimmer {
   0% {
@@ -53,6 +181,7 @@
 @media (prefers-reduced-motion: reduce) {
   .motion-card,
   .motion-enter,
+  .animate-in,
   .fuwa-shimmer {
     animation: none !important;
     transition: none !important;
@@ -62,5 +191,12 @@
   .fuwa-shimmer {
     color: var(--muted);
     background-image: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

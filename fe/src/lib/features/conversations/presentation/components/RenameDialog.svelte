@@ -11,6 +11,7 @@
   let { conversation, oncancel, onsave }: Props = $props();
 
   let titleInput = $state('');
+  let saveBtn = $state<{ done: (hold?: number) => void } | null>(null);
 
   $effect(() => {
     if (conversation) {
@@ -20,7 +21,9 @@
 
   function handleSubmit() {
     const trimmed = titleInput.trim();
-    if (trimmed) onsave(trimmed);
+    if (!trimmed) return;
+    saveBtn?.done();
+    onsave(trimmed);
   }
 </script>
 
@@ -47,6 +50,7 @@
   {#snippet footer()}
     <Button variant="secondary" size="sm" onclick={oncancel}>Batal</Button>
     <Button
+      bind:this={saveBtn}
       variant="primary"
       size="sm"
       disabled={!titleInput.trim()}

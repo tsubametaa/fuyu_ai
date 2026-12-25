@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Laptop, Moon, Sun } from '@lucide/svelte';
+  import { SakugaIconButton } from '$lib/shared/ui';
   import type { ResolvedTheme, ThemePreference } from '../../domain/theme';
 
   interface Props {
@@ -25,11 +26,10 @@
   );
 </script>
 
-<button
-  type="button"
-  class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-surface text-ink shadow-[2px_2px_0px_var(--neo-shadow-color)] transition-all duration-150 hover:bg-surface-soft active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus {className}"
-  aria-label={label}
-  title={label}
+<SakugaIconButton
+  {label}
+  effect="glint"
+  class="inline-flex {className}"
   onclick={() => oncycle?.()}
 >
   {#if preference === 'system'}
@@ -39,4 +39,4 @@
   {:else}
     <Sun class="h-[18px] w-[18px] text-ink" aria-hidden="true" />
   {/if}
-</button>
+</SakugaIconButton>

@@ -68,8 +68,8 @@
         {/each}
       </div>
 
-      <section class="flex flex-col gap-3">
-        <div class="flex items-baseline justify-between">
+      <section class="flex flex-col gap-4">
+        <div class="flex items-baseline justify-between gap-2">
           <h4 class="text-[13px] font-extrabold text-ink">
             Pilih bab untuk melihat contoh pertanyaan
           </h4>
@@ -80,7 +80,7 @@
           {#each MATERIAL_TOPICS as topic (topic.id)}
             <button
               type="button"
-              class="group flex min-h-[48px] touch-manipulation items-center gap-3 rounded-xl border border-line/20 bg-surface px-3.5 py-2.5 text-left transition hover:border-line hover:bg-surface-soft"
+              class="group flex min-h-12 touch-manipulation items-center gap-4 rounded-xl border border-line/20 bg-surface p-4 text-left transition hover:border-line hover:bg-surface-soft"
               onclick={() => onselecttopic(topic.id)}
             >
               <span
@@ -117,7 +117,7 @@
         </p>
       </header>
 
-      <section class="flex flex-col gap-2.5">
+      <section class="flex flex-col gap-4">
         <div class="flex items-baseline justify-between gap-2">
           <h4 class="text-[13px] font-extrabold text-ink">
             Contoh pertanyaan ke FUWA AI
@@ -137,7 +137,7 @@
                 startScale: 0.985,
                 duration: 240,
               }}
-              class="group flex min-h-[52px] w-full touch-manipulation flex-col gap-1.5 rounded-xl border border-line/25 bg-surface px-3.5 py-3 text-left transition hover:border-line hover:bg-surface-soft sm:px-4"
+              class="group flex min-h-12 w-full touch-manipulation flex-col gap-2 rounded-xl border border-line/25 bg-surface p-4 text-left transition hover:border-line hover:bg-surface-soft"
               onclick={() =>
                 onselectprompt(prompt.question, prompt.recommendDeepThink)}
             >

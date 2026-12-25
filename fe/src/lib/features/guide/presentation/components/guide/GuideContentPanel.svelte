@@ -3,7 +3,7 @@
   import { cubicOut } from 'svelte/easing';
   import { prefersReducedMotion } from 'svelte/motion';
   import { slide } from 'svelte/transition';
-  import { FuwaMark } from '$lib/shared/ui';
+  import { Button, FuwaMark } from '$lib/shared/ui';
   import {
     ETHICS_GUIDELINES,
     MANUAL_ACCORDION_ITEMS,
@@ -75,22 +75,24 @@
       </ol>
 
       <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <button
-          type="button"
-          class="neo-control inline-flex min-h-[44px] w-full touch-manipulation items-center justify-center rounded-xl bg-mustard px-4 py-2 text-xs font-extrabold text-on-mustard sm:w-auto"
+        <Button
+          variant="primary"
+          size="sm"
+          class="w-full sm:w-auto"
           onclick={onopenlibrary}
         >
           Buka Pustaka Materi
-        </button>
+        </Button>
 
         {#if nextSection}
-          <button
-            type="button"
-            class="inline-flex min-h-[44px] w-full touch-manipulation items-center justify-center rounded-xl border border-line/25 bg-surface px-4 py-2 text-xs font-bold text-ink transition hover:border-line hover:bg-surface-soft sm:w-auto"
+          <Button
+            variant="secondary"
+            size="sm"
+            class="w-full sm:w-auto"
             onclick={() => onselectsection(nextSection.id)}
           >
             Lanjut: {nextSection.label}
-          </button>
+          </Button>
         {/if}
       </div>
     {:else if activeSection === 'features'}
@@ -162,13 +164,14 @@
 
       {#if nextSection}
         <div class="flex justify-end">
-          <button
-            type="button"
-            class="inline-flex min-h-[44px] w-full touch-manipulation items-center justify-center rounded-xl border border-line/25 bg-surface px-4 py-2 text-xs font-bold text-ink transition hover:border-line hover:bg-surface-soft sm:w-auto"
+          <Button
+            variant="secondary"
+            size="sm"
+            class="w-full sm:w-auto"
             onclick={() => onselectsection(nextSection.id)}
           >
             Lanjut: {nextSection.label}
-          </button>
+          </Button>
         </div>
       {/if}
     {:else if activeSection === 'prompting'}
@@ -257,13 +260,14 @@
 
       {#if nextSection}
         <div class="flex justify-end">
-          <button
-            type="button"
-            class="inline-flex min-h-[44px] w-full touch-manipulation items-center justify-center rounded-xl border border-line/25 bg-surface px-4 py-2 text-xs font-bold text-ink transition hover:border-line hover:bg-surface-soft sm:w-auto"
+          <Button
+            variant="secondary"
+            size="sm"
+            class="w-full sm:w-auto"
             onclick={() => onselectsection(nextSection.id)}
           >
             Lanjut: {nextSection.label}
-          </button>
+          </Button>
         </div>
       {/if}
     {:else}
@@ -292,13 +296,14 @@
       </ol>
 
       <div class="flex items-center">
-        <button
-          type="button"
-          class="neo-control inline-flex min-h-[44px] w-full touch-manipulation items-center justify-center rounded-xl bg-mustard px-4 py-2 text-xs font-extrabold text-on-mustard sm:w-auto"
+        <Button
+          variant="primary"
+          size="sm"
+          class="w-full sm:w-auto"
           onclick={onopenlibrary}
         >
           Jelajahi Pustaka Materi
-        </button>
+        </Button>
       </div>
     {/if}
   </div>

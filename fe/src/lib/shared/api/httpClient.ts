@@ -42,6 +42,9 @@ function resolveSharedCookieDomain(hostname: string): string | null {
   const host = hostname.trim().toLowerCase();
   if (host === 'utaaa.io' || host.endsWith('.utaaa.io')) return '.utaaa.io';
   if (host === 'fuwa.ai.id' || host.endsWith('.fuwa.ai.id')) return '.fuwa.ai.id';
+  if (host === 'fuwa.localhost' || host.endsWith('.fuwa.localhost')) {
+    return '.fuwa.localhost';
+  }
   return null;
 }
 
@@ -61,27 +64,47 @@ function readTokenCookie(): string | null {
 function writeTokenCookie(token: string | null): void {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
   const domain = resolveSharedCookieDomain(window.location.hostname);
-  if (!domain) return;
   const secure = window.location.protocol === 'https:' ? '; Secure' : '';
   if (token) {
-    document.cookie = `${TOKEN_STORAGE_KEY}=${encodeURIComponent(token)}; Domain=${domain}; Path=/; SameSite=Lax; Max-Age=86400${secure}`;
+    if (domain) {
+      // Clear any stale host-only cookie that could shadow the shared subdomain cookie
+      document.cookie = `${TOKEN_STORAGE_KEY}=; Path=/; SameSite=Lax; Max-Age=0${secure}`;
+      document.cookie = `${TOKEN_STORAGE_KEY}=${encodeURIComponent(token)}; Domain=${domain}; Path=/; SameSite=Lax; Max-Age=86400${secure}`;
+    } else {
+      document.cookie = `${TOKEN_STORAGE_KEY}=${encodeURIComponent(token)}; Path=/; SameSite=Lax; Max-Age=86400${secure}`;
+    }
   } else {
-    document.cookie = `${TOKEN_STORAGE_KEY}=; Domain=${domain}; Path=/; SameSite=Lax; Max-Age=0${secure}`;
+    document.cookie = `${TOKEN_STORAGE_KEY}=; Path=/; SameSite=Lax; Max-Age=0${secure}`;
+    if (domain) {
+      document.cookie = `${TOKEN_STORAGE_KEY}=; Domain=${domain}; Path=/; SameSite=Lax; Max-Age=0${secure}`;
+    }
   }
 }
 
 export function getStoredToken(): string | null {
   if (typeof window === 'undefined') return null;
+  const sharedDomain = resolveSharedCookieDomain(window.location.hostname);
+  const cookieToken = readTokenCookie();
+
   try {
+    // On shared-subdomain deployments, the shared cookie is the cross-origin source of truth.
+    // Prefer it over potentially stale per-origin localStorage tokens.
+    if (sharedDomain && cookieToken) {
+      if (localStorage.getItem(TOKEN_STORAGE_KEY) !== cookieToken) {
+        localStorage.setItem(TOKEN_STORAGE_KEY, cookieToken);
+      }
+      return cookieToken;
+    }
+
     const localToken = localStorage.getItem(TOKEN_STORAGE_KEY);
     if (localToken) return localToken;
-    const cookieToken = readTokenCookie();
+
     if (cookieToken) {
       localStorage.setItem(TOKEN_STORAGE_KEY, cookieToken);
     }
     return cookieToken;
   } catch {
-    return readTokenCookie();
+    return cookieToken;
   }
 }
 
@@ -174,6 +197,7 @@ export async function apiRequest<T>(
   const hasBody = init.body !== undefined && init.body !== null;
   const isFormData =
     typeof FormData !== 'undefined' && init.body instanceof FormData;
+  const requestToken = getStoredToken();
 
   const response = await fetch(`${getApiBaseUrl()}${path}`, {
     ...init,
@@ -181,7 +205,13 @@ export async function apiRequest<T>(
   });
 
   if (!response.ok) {
-    if (response.status === 401 && path !== '/auth/login') {
+    // Only clear stored auth if the 401 belongs to the currently active token
+    if (
+      response.status === 401 &&
+      path !== '/auth/login' &&
+      requestToken &&
+      getStoredToken() === requestToken
+    ) {
       clearAuthStorage();
     }
     throw await parseErrorResponse(response);
@@ -199,6 +229,7 @@ export async function apiStream(
   body: unknown,
   signal?: AbortSignal,
 ): Promise<Response> {
+  const requestToken = getStoredToken();
   const headers = buildAuthHeaders(
     {
       Accept: 'text/event-stream',
@@ -215,7 +246,11 @@ export async function apiStream(
   });
 
   if (!response.ok) {
-    if (response.status === 401) {
+    if (
+      response.status === 401 &&
+      requestToken &&
+      getStoredToken() === requestToken
+    ) {
       clearAuthStorage();
     }
     throw await parseErrorResponse(response);

@@ -11,6 +11,7 @@
     buildSiteUrl,
     normalizeSitePathname,
   } from '$lib/shared/config/subdomains';
+  import { Skeleton } from '$lib/shared/ui';
   import { ADMIN_SECTIONS } from '../../domain/navigation';
   import AdminShell, { type AdminNavLink } from '../components/AdminShell.svelte';
 
@@ -19,7 +20,10 @@
   }
 
   let { children }: Props = $props();
-  let authChecked = $state(false);
+  let authChecked = $state(
+    authSessionController.isAuthenticated &&
+      authSessionController.user?.role === 'teacher',
+  );
 
   const activeSubPath = $derived(
     normalizeSitePathname('admin', page.url.pathname),
@@ -57,7 +61,7 @@
 
   async function navigateTo(target: string) {
     if (target.startsWith('/')) {
-      await goto(target);
+      await goto(target, { replaceState: true });
       return;
     }
     window.location.href = target;
@@ -110,7 +114,21 @@
     {/if}
   </AdminShell>
 {:else}
-  <div class="flex min-h-dvh items-center justify-center bg-background text-sm font-semibold text-muted">
-    Memverifikasi akses guru FUWA AI…
+  <div
+    class="flex min-h-dvh items-center justify-center bg-background p-6"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="sr-only">Memverifikasi akses guru FUWA AI…</span>
+    <div class="flex w-full max-w-md flex-col gap-4 rounded-2xl border-2 border-line/20 bg-surface p-6">
+      <div class="flex items-center gap-3">
+        <Skeleton class="h-10 w-10 rounded-full" />
+        <div class="flex flex-1 flex-col gap-2">
+          <Skeleton class="h-4 w-36" />
+          <Skeleton class="h-3 w-48" />
+        </div>
+      </div>
+      <Skeleton class="h-24 w-full rounded-xl" />
+    </div>
   </div>
 {/if}

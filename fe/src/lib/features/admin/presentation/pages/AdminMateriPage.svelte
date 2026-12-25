@@ -7,29 +7,36 @@
 
   const ctrl = new AdminRagController();
   const overviewHref = $derived(buildSitePath('admin', page.url, '/'));
+  let uploadBtn = $state<{ done: (hold?: number) => void } | null>(null);
+
+  async function handleUpload() {
+    if (await ctrl.submitGlobalUpload()) {
+      uploadBtn?.done();
+    }
+  }
 </script>
 
 <svelte:head>
   <title>Materi Global - Fuwa Admin</title>
 </svelte:head>
 
-<Card class="flex flex-col items-start gap-5 p-6 md:p-8">
-  <div class="flex items-center gap-3">
-    <div class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-line bg-mustard text-on-mustard shadow-[2px_2px_0px_var(--neo-shadow-color)]">
+<Card class="flex flex-col items-start gap-6 p-4 md:p-6">
+  <div class="flex items-center gap-4">
+    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-mustard text-on-mustard shadow-[2px_2px_0px_var(--neo-shadow-color)]">
       <BookOpen class="h-5 w-5" aria-hidden="true" />
     </div>
-    <div>
+    <div class="flex flex-col gap-2">
       <h2 class="text-xl font-extrabold text-ink">
         Unggah Modul Kurikulum Global (Scope: Kelas)
       </h2>
       <p class="text-xs font-medium text-muted">
-        Terhubung ke <code class="rounded bg-surface-soft px-1.5 py-0.5 font-mono text-ink">POST /api/v1/admin/rag/documents</code> (Khusus akun Guru)
+        Terhubung ke <code class="rounded bg-surface-soft px-2 py-0.5 font-mono text-ink">POST /api/v1/admin/rag/documents</code> (Khusus akun Guru)
       </p>
     </div>
   </div>
 
   <div class="grid w-full max-w-2xl grid-cols-1 gap-4 md:grid-cols-2">
-    <div class="flex flex-col gap-1.5">
+    <div class="flex flex-col gap-2">
       <label for="global-doc-title" class="text-xs font-extrabold text-ink">
         Judul Modul / Buku Ajar
       </label>
@@ -41,7 +48,7 @@
       />
     </div>
 
-    <div class="flex flex-col gap-1.5">
+    <div class="flex flex-col gap-2">
       <label for="global-doc-topic" class="text-xs font-extrabold text-ink">
         Topik / Bab
       </label>
@@ -62,28 +69,29 @@
       id="global-doc-file"
       type="file"
       accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md"
-      class="neo-control w-full rounded-xl border-2 border-line bg-surface-soft p-2.5 text-xs font-bold text-ink"
+      class="neo-control min-h-12 w-full rounded-xl border-2 border-line bg-surface-soft p-2 text-xs font-bold text-ink"
       onchange={(e) => ctrl.setFile(e.currentTarget.files)}
     />
   </div>
 
   {#if ctrl.uploadError}
-    <p class="rounded-xl border-2 border-danger bg-danger/10 px-3.5 py-2 text-xs font-bold text-danger">
+    <p class="rounded-xl border-2 border-danger bg-danger/10 p-4 text-xs font-bold text-danger">
       {ctrl.uploadError}
     </p>
   {/if}
 
   {#if ctrl.uploadResult}
-    <p class="rounded-xl border-2 border-line bg-mustard/20 px-3.5 py-2 text-xs font-bold text-ink">
+    <p class="rounded-xl border-2 border-line bg-mustard/20 p-4 text-xs font-bold text-ink">
       {ctrl.uploadResult}
     </p>
   {/if}
 
-  <div class="flex flex-wrap items-center gap-3">
+  <div class="flex flex-wrap items-center gap-2">
     <Button
+      bind:this={uploadBtn}
       variant="primary"
       disabled={ctrl.uploading || !ctrl.selectedFile}
-      onclick={() => ctrl.submitGlobalUpload()}
+      onclick={handleUpload}
     >
       <Upload class="h-4 w-4" aria-hidden="true" />
       <span>{ctrl.uploading ? 'Mengunggah ke Server AI…' : 'Unggah Materi Global'}</span>
@@ -91,7 +99,7 @@
 
     <a
       href={overviewHref}
-      class="neo-control inline-flex min-h-[44px] items-center bg-surface-soft px-4 py-2 text-sm font-bold text-ink hover:bg-surface"
+      class="neo-control inline-flex min-h-12 items-center bg-surface-soft px-4 py-2 text-sm font-bold text-ink hover:bg-surface"
     >
       Kembali ke Ringkasan
     </a>

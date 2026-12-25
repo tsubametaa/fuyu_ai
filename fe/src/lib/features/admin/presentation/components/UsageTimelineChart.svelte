@@ -1,6 +1,6 @@
 <script lang="ts">
   import { BarChart3 } from '@lucide/svelte';
-  import { Card } from '$lib/shared/ui';
+  import { Card, Skeleton } from '$lib/shared/ui';
   import type { DailyUsagePoint } from '../../infrastructure/adminAnalyticsApi';
 
   interface Props {
@@ -97,8 +97,19 @@
   </div>
 
   {#if loading && points.length === 0}
-    <div class="flex h-[228px] items-center justify-center rounded-xl border-2 border-dashed border-border-subtle bg-surface-soft text-xs font-bold text-muted">
-      Memuat grafik aktivitas harian…
+    <div class="flex h-[228px] flex-col justify-end gap-3 rounded-xl border-2 border-border-subtle bg-surface-soft/50 p-4" role="status" aria-live="polite">
+      <span class="sr-only">Memuat grafik aktivitas harian…</span>
+      <div class="flex flex-1 items-end justify-between gap-2 pt-4">
+        {#each ['h-14', 'h-24', 'h-20', 'h-32', 'h-28', 'h-16', 'h-36', 'h-24', 'h-20', 'h-28'] as barH, idx (idx)}
+          <Skeleton class="flex-1 rounded-t-md {barH}" />
+        {/each}
+      </div>
+      <div class="flex items-center justify-between gap-4">
+        <Skeleton class="h-3 w-12" />
+        <Skeleton class="h-3 w-12" />
+        <Skeleton class="h-3 w-12" />
+        <Skeleton class="h-3 w-12" />
+      </div>
     </div>
   {:else if points.length === 0 || periodQuestions === 0}
     <div class="flex h-[228px] flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border-subtle bg-surface-soft px-4 text-center">

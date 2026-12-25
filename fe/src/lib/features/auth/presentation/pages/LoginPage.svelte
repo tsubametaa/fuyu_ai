@@ -17,7 +17,7 @@
   async function handleSuccess(user: User) {
     const target = resolveSafePostLoginTarget(page.url, user.role);
     if (target.startsWith('/')) {
-      await goto(target);
+      await goto(target, { replaceState: true });
       return;
     }
     window.location.href = target;

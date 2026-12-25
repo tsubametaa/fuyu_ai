@@ -11,11 +11,18 @@
   } from '@lucide/svelte';
   import { page } from '$app/state';
   import { buildSitePath } from '$lib/shared/config/subdomains';
-  import { Button, Card, Input } from '$lib/shared/ui';
+  import { Button, Card, Input, Skeleton } from '$lib/shared/ui';
   import { AdminChatsController } from '../state/adminChats.svelte';
 
   const ctrl = new AdminChatsController();
   const overviewHref = $derived(buildSitePath('admin', page.url, '/'));
+  let exportBtn = $state<{ done: (hold?: number) => void } | null>(null);
+
+  async function handleExport() {
+    if (await ctrl.exportJson('students')) {
+      exportBtn?.done();
+    }
+  }
 
   function formatDateTime(iso: string): string {
     try {
@@ -38,13 +45,13 @@
   <title>Log Chat Siswa - Admin KKA</title>
 </svelte:head>
 
-<div class="flex flex-col gap-5">
-  <Card class="flex flex-wrap items-center justify-between gap-4 p-5 md:p-6">
-    <div class="flex items-center gap-3">
-      <div class="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-line bg-mustard text-on-mustard shadow-[2px_2px_0px_var(--neo-shadow-color)]">
+<div class="flex flex-col gap-6">
+  <Card class="flex flex-wrap items-center justify-between gap-4 p-4 md:p-6">
+    <div class="flex items-center gap-4">
+      <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-mustard text-on-mustard shadow-[2px_2px_0px_var(--neo-shadow-color)]">
         <MessageSquareText class="h-5 w-5" aria-hidden="true" />
       </div>
-      <div>
+      <div class="flex flex-col gap-2">
         <h2 class="text-lg font-extrabold text-ink md:text-xl">
           Log Percakapan Siswa dengan AI
         </h2>
@@ -56,10 +63,11 @@
 
     <div class="flex flex-wrap items-center gap-2">
       <Button
-        variant="accent"
+        bind:this={exportBtn}
+        variant="primary"
         size="sm"
         disabled={ctrl.exporting}
-        onclick={() => ctrl.exportJson('students')}
+        onclick={handleExport}
       >
         <Download class="h-4 w-4" aria-hidden="true" />
         <span>{ctrl.exporting ? 'Mengekspor…' : 'Export JSON'}</span>
@@ -75,7 +83,7 @@
       </Button>
       <a
         href={overviewHref}
-        class="neo-control inline-flex min-h-9.5 items-center bg-surface-soft px-3.5 py-1.5 text-xs font-bold text-ink hover:bg-surface"
+        class="neo-control inline-flex min-h-12 items-center bg-surface-soft px-4 py-2 text-xs font-bold text-ink hover:bg-surface"
       >
         Ringkasan
       </a>
@@ -83,47 +91,57 @@
   </Card>
 
   {#if ctrl.errorMessage}
-    <p class="rounded-xl border-2 border-danger bg-danger/10 px-4 py-2.5 text-xs font-bold text-danger">
+    <p class="rounded-xl border-2 border-danger bg-danger/10 p-4 text-xs font-bold text-danger">
       {ctrl.errorMessage}
     </p>
   {/if}
 
   {#if ctrl.statusBanner}
-    <p class="rounded-xl border-2 border-line bg-mustard/20 px-4 py-2.5 text-xs font-bold text-ink">
+    <p class="rounded-xl border-2 border-line bg-mustard/20 p-4 text-xs font-bold text-ink">
       {ctrl.statusBanner}
     </p>
   {/if}
 
-  <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
     <!-- Daftar Percakapan Siswa (Kiri) -->
-    <Card class="flex flex-col gap-3.5 p-4 lg:col-span-5">
+    <Card class="flex flex-col gap-4 p-4 md:p-6 lg:col-span-5">
       <div class="relative w-full">
         <Input
           value={ctrl.searchQuery}
           placeholder="Cari nama siswa, NIS, username, atau judul chat…"
-          class="pl-9 text-xs"
+          class="pl-10 text-xs"
           oninput={(e) => ctrl.onSearchInput(e.currentTarget.value)}
         />
         <Search
-          class="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-muted/80"
+          class="pointer-events-none absolute left-4 top-4 h-4 w-4 text-muted/80"
           aria-hidden="true"
         />
       </div>
 
       {#if ctrl.loadingList}
-        <p class="py-6 text-center text-xs font-bold text-muted">
-          Memuat daftar percakapan siswa…
-        </p>
+        <div class="flex flex-col gap-2" role="status" aria-live="polite">
+          <span class="sr-only">Memuat daftar percakapan siswa…</span>
+          {#each [0, 1, 2, 3] as idx (idx)}
+            <div class="flex flex-col gap-3 rounded-xl border-2 border-line/20 bg-surface-soft p-4">
+              <Skeleton class="h-4 w-3/4" />
+              <Skeleton class="h-3 w-1/2" />
+              <div class="flex items-center justify-between pt-1">
+                <Skeleton class="h-3 w-14" />
+                <Skeleton class="h-3 w-24" />
+              </div>
+            </div>
+          {/each}
+        </div>
       {:else if ctrl.conversations.length === 0}
         <p class="py-6 text-center text-xs font-medium text-muted">
           Belum ada percakapan siswa yang ditemukan.
         </p>
       {:else}
-        <div class="flex max-h-[540px] flex-col gap-2.5 overflow-y-auto pr-1">
+        <div class="flex max-h-[540px] flex-col gap-2 overflow-y-auto pr-1">
           {#each ctrl.conversations as conv (conv.id)}
             {@const isSelected = ctrl.selectedConversation?.id === conv.id}
             <div
-              class="flex flex-col gap-2 rounded-xl border-2 border-line p-3 transition {isSelected
+              class="flex flex-col gap-2 rounded-xl border-2 border-line p-4 transition {isSelected
                 ? 'bg-mustard/15 shadow-[2.5px_2.5px_0px_var(--neo-shadow-color)]'
                 : 'bg-surface-soft hover:bg-surface'}"
             >
@@ -136,7 +154,7 @@
                   <p class="line-clamp-1 text-xs font-extrabold text-ink">
                     {conv.title}
                   </p>
-                  <p class="mt-0.5 text-[11px] font-bold text-primary">
+                  <p class="mt-2 text-[11px] font-bold text-primary">
                     {conv.studentName}
                     {#if conv.username}
                       <span class="text-muted">(@{conv.username})</span>
@@ -149,7 +167,7 @@
 
                 <button
                   type="button"
-                  class="neo-control inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface text-danger hover:bg-danger hover:text-white"
+                  class="neo-control inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface text-danger hover:bg-danger hover:text-white"
                   title="Hapus percakapan ini"
                   aria-label="Hapus percakapan {conv.title}"
                   onclick={() => ctrl.removeConversation(conv.id)}
@@ -169,7 +187,7 @@
     </Card>
 
     <!-- Isi Log Pesan User <-> AI (Kanan) -->
-    <Card class="flex flex-col gap-4 p-5 lg:col-span-7">
+    <Card class="flex flex-col gap-6 p-4 md:p-6 lg:col-span-7">
       {#if !ctrl.selectedConversation}
         <div class="flex min-h-[320px] flex-col items-center justify-center gap-2 text-center">
           <MessageSquareText class="h-8 w-8 text-muted" aria-hidden="true" />
@@ -208,18 +226,31 @@
         </div>
 
         {#if ctrl.loadingMessages}
-          <p class="py-8 text-center text-xs font-bold text-muted">
-            Memuat transkrip percakapan…
-          </p>
+          <div class="flex flex-col gap-4" role="status" aria-live="polite">
+            <span class="sr-only">Memuat transkrip percakapan…</span>
+            {#each [0, 1, 2] as idx (idx)}
+              <div class="flex flex-col gap-3 rounded-xl border-2 border-line/20 bg-surface-soft p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <Skeleton class="h-6 w-6 rounded-lg" />
+                    <Skeleton class="h-3.5 w-24" />
+                  </div>
+                  <Skeleton class="h-3 w-20" />
+                </div>
+                <Skeleton class="h-3.5 w-full" />
+                <Skeleton class="h-3.5 w-4/5" />
+              </div>
+            {/each}
+          </div>
         {:else if ctrl.messages.length === 0}
           <p class="py-8 text-center text-xs font-medium text-muted">
             Tidak ada pesan di dalam percakapan ini.
           </p>
         {:else}
-          <div class="flex max-h-[500px] flex-col gap-3 overflow-y-auto pr-1">
+          <div class="flex max-h-[500px] flex-col gap-4 overflow-y-auto pr-1">
             {#each ctrl.messages as msg (msg.id)}
               <div
-                class="flex flex-col gap-2 rounded-xl border-2 border-line p-3.5 {msg.role ===
+                class="flex flex-col gap-2 rounded-xl border-2 border-line p-4 {msg.role ===
                 'user'
                   ? 'bg-surface-soft'
                   : 'bg-surface shadow-[2px_2px_0px_var(--neo-shadow-color)]'}"
@@ -250,7 +281,7 @@
 
                   <button
                     type="button"
-                    class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-danger hover:bg-danger/10"
+                    class="inline-flex min-h-12 items-center gap-2 rounded-xl px-4 py-2 text-[11px] font-bold text-danger hover:bg-danger/10"
                     title="Hapus pesan ini"
                     onclick={() => ctrl.removeMessage(msg.id)}
                   >

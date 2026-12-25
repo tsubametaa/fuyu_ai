@@ -17,6 +17,7 @@
     Input,
     Pagination,
     Select,
+    Skeleton,
     type SelectOption,
   } from '$lib/shared/ui';
   import StudentFormDialog from '../components/StudentFormDialog.svelte';
@@ -42,15 +43,15 @@
   <title>Kelola Akun Siswa - FUWA AI</title>
 </svelte:head>
 
-<div class="flex flex-col gap-5">
-  <Card class="flex flex-wrap items-center justify-between gap-4 p-5 md:p-6">
-    <div class="flex items-center gap-3">
+<div class="flex flex-col gap-6">
+  <Card class="flex flex-wrap items-center justify-between gap-4 p-4 md:p-6">
+    <div class="flex items-center gap-4">
       <div
-        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-mustard text-on-mustard shadow-[2px_2px_0px_var(--neo-shadow-color)]"
+        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-mustard text-on-mustard shadow-[2px_2px_0px_var(--neo-shadow-color)]"
       >
         <Users class="h-5 w-5" aria-hidden="true" />
       </div>
-      <div>
+      <div class="flex flex-col gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <h2 class="text-lg font-extrabold text-ink md:text-xl">
             Kelola Akun Siswa
@@ -87,7 +88,7 @@
   {#if ctrl.errorMessage}
     <p
       role="alert"
-      class="rounded-xl border-2 border-danger bg-danger/10 px-4 py-2.5 text-xs font-bold text-danger"
+      class="rounded-xl border-2 border-danger bg-danger/10 p-4 text-xs font-bold text-danger"
     >
       {ctrl.errorMessage}
     </p>
@@ -95,23 +96,23 @@
 
   {#if ctrl.statusBanner}
     <p
-      class="rounded-xl border-2 border-line bg-mustard-soft px-4 py-2.5 text-xs font-bold text-ink"
+      class="rounded-xl border-2 border-line bg-mustard-soft p-4 text-xs font-bold text-ink"
     >
       {ctrl.statusBanner}
     </p>
   {/if}
 
-  <Card class="flex flex-col gap-4 p-4 sm:p-5">
-    <div class="grid grid-cols-1 gap-3 sm:grid-cols-12">
+  <Card class="flex flex-col gap-6 p-4 md:p-6">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-12">
       <div class="relative sm:col-span-8">
         <Input
           value={ctrl.searchQuery}
           placeholder="Cari nama siswa, username, NIS, atau kelas…"
-          class="pl-9 text-xs sm:text-sm"
+          class="pl-10 text-xs sm:text-sm"
           oninput={(e) => ctrl.onSearchInput(e.currentTarget.value)}
         />
         <Search
-          class="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-muted/80"
+          class="pointer-events-none absolute left-4 top-4 h-4 w-4 text-muted/80"
           aria-hidden="true"
         />
       </div>
@@ -128,11 +129,44 @@
     </div>
 
     {#if ctrl.loading}
-      <p class="py-10 text-center text-xs font-bold text-muted">
-        Memuat data akun siswa dari Supabase…
-      </p>
+      <div class="flex flex-col gap-3" role="status" aria-live="polite">
+        <span class="sr-only">Memuat data akun siswa…</span>
+        <div class="hidden overflow-hidden rounded-xl border-2 border-line/30 md:block">
+          <div class="flex flex-col divide-y divide-line/15 bg-surface">
+            {#each [0, 1, 2, 3, 4] as row (row)}
+              <div class="grid grid-cols-12 items-center gap-4 px-4 py-3.5">
+                <div class="col-span-4 flex items-center gap-3">
+                  <Skeleton class="h-9 w-9 shrink-0 rounded-full" />
+                  <Skeleton class="h-4 w-36" />
+                </div>
+                <Skeleton class="col-span-2 h-3.5 w-24" />
+                <Skeleton class="col-span-2 h-3.5 w-20" />
+                <Skeleton class="col-span-2 h-6 w-20 rounded-full" />
+                <div class="col-span-2 flex justify-end gap-2">
+                  <Skeleton class="h-9 w-9 rounded-xl" />
+                  <Skeleton class="h-9 w-9 rounded-xl" />
+                </div>
+              </div>
+            {/each}
+          </div>
+        </div>
+        <div class="flex flex-col gap-3 md:hidden">
+          {#each [0, 1, 2] as card (card)}
+            <div class="flex flex-col gap-3 rounded-xl border-2 border-line/20 bg-surface-soft p-4">
+              <div class="flex items-center gap-3">
+                <Skeleton class="h-10 w-10 rounded-full" />
+                <div class="flex flex-1 flex-col gap-2">
+                  <Skeleton class="h-4 w-36" />
+                  <Skeleton class="h-3 w-24" />
+                </div>
+              </div>
+              <Skeleton class="h-8 w-full rounded-xl" />
+            </div>
+          {/each}
+        </div>
+      </div>
     {:else if ctrl.students.length === 0}
-      <div class="flex flex-col items-center gap-3 py-10 text-center">
+      <div class="flex flex-col items-center gap-4 py-8 text-center">
         <p class="text-sm font-bold text-ink">Belum ada akun siswa yang cocok</p>
         <p class="max-w-sm text-xs font-medium text-muted">
           Coba ubah kata kunci pencarian atau tambahkan akun siswa baru agar siswa dapat login ke FUWA AI.
@@ -190,7 +224,7 @@
                   <div class="flex items-center justify-end gap-2">
                     <button
                       type="button"
-                      class="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border-2 border-line bg-surface px-2.5 py-1 text-xs font-bold text-ink transition hover:bg-mustard hover:text-on-mustard"
+                      class="inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-line bg-surface px-4 py-2 text-xs font-bold text-ink transition hover:bg-mustard hover:text-on-mustard"
                       onclick={() => ctrl.openEdit(student)}
                     >
                       <Pencil class="h-3.5 w-3.5" aria-hidden="true" />
@@ -198,7 +232,7 @@
                     </button>
                     <button
                       type="button"
-                      class="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border-2 border-danger/60 bg-danger/10 px-2.5 py-1 text-xs font-bold text-danger transition hover:bg-danger hover:text-white"
+                      class="inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-danger/60 bg-danger/10 px-4 py-2 text-xs font-bold text-danger transition hover:bg-danger hover:text-white"
                       onclick={() => ctrl.openDelete(student)}
                     >
                       <Trash2 class="h-3.5 w-3.5" aria-hidden="true" />
@@ -213,13 +247,13 @@
       </div>
 
       <!-- Tampilan Kartu Mobile -->
-      <div class="flex flex-col gap-3 md:hidden">
+      <div class="flex flex-col gap-4 md:hidden">
         {#each ctrl.students as student (student.id)}
-          <div class="flex flex-col gap-3 rounded-xl border-2 border-line bg-surface-soft p-3.5">
+          <div class="flex flex-col gap-4 rounded-xl border-2 border-line bg-surface-soft p-4">
             <div class="flex items-start justify-between gap-2">
-              <div class="flex min-w-0 items-center gap-2.5">
+              <div class="flex min-w-0 items-center gap-2">
                 <span
-                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-line bg-sage/25 text-ink"
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-line bg-sage/25 text-ink"
                 >
                   <User class="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -236,10 +270,10 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-between gap-2 border-t border-line/15 pt-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line/15 pt-4">
               {#if student.className}
                 <span
-                  class="inline-flex items-center gap-1 rounded-lg border border-line/35 bg-mustard-soft px-2.5 py-1 text-[11px] font-bold text-ink"
+                  class="inline-flex items-center gap-2 rounded-lg border border-line/35 bg-mustard-soft px-2 py-1 text-[11px] font-bold text-ink"
                 >
                   <GraduationCap class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{student.className}</span>
@@ -248,10 +282,10 @@
                 <span class="text-xs font-medium text-muted">Kelas belum diatur</span>
               {/if}
 
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-2">
                 <button
                   type="button"
-                  class="inline-flex min-h-[34px] items-center gap-1 rounded-lg border-2 border-line bg-surface px-2.5 text-xs font-bold text-ink"
+                  class="inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-line bg-surface px-4 text-xs font-bold text-ink"
                   onclick={() => ctrl.openEdit(student)}
                 >
                   <Pencil class="h-3.5 w-3.5" aria-hidden="true" />
@@ -259,7 +293,7 @@
                 </button>
                 <button
                   type="button"
-                  class="inline-flex min-h-[34px] items-center gap-1 rounded-lg border-2 border-danger/60 bg-danger/10 px-2.5 text-xs font-bold text-danger"
+                  class="inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-danger/60 bg-danger/10 px-4 text-xs font-bold text-danger"
                   onclick={() => ctrl.openDelete(student)}
                 >
                   <Trash2 class="h-3.5 w-3.5" aria-hidden="true" />

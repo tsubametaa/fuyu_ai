@@ -86,8 +86,8 @@ export class PersonalizationController {
     this.onInstructionsInput(next);
   }
 
-  async save(): Promise<void> {
-    if (this.saving || !this.isDirty) return;
+  async save(): Promise<boolean> {
+    if (this.saving || !this.isDirty) return false;
     this.saving = true;
     this.syncError = null;
     this.savedIndicator = false;
@@ -95,11 +95,13 @@ export class PersonalizationController {
       const saved = await updatePersonaOnApi(this.currentConfig());
       this.applySnapshot(saved);
       this.flashSaved();
+      return true;
     } catch (err) {
       this.syncError =
         err instanceof Error
           ? err.message
           : 'Gagal menyimpan persona ke backend AI.';
+      return false;
     } finally {
       this.saving = false;
     }

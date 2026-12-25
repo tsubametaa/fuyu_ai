@@ -5,6 +5,7 @@
   import { PersonalizationController } from '../state/personalization.svelte';
 
   const ctrl = new PersonalizationController();
+  let saveBtn = $state<{ done: (hold?: number) => void } | null>(null);
 
   const quickTemplates = [
     {
@@ -29,15 +30,16 @@
     void ctrl.init();
   });
 
-  function handleSubmit(event: SubmitEvent) {
+  async function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
-    void ctrl.save();
+    const ok = await ctrl.save();
+    if (ok) saveBtn?.done();
   }
 </script>
 
-<form class="flex flex-col gap-3" onsubmit={handleSubmit}>
-  <div class="flex flex-col gap-1.5">
-    <div class="flex items-center justify-between">
+<form class="flex flex-col gap-6" onsubmit={handleSubmit}>
+  <div class="flex flex-col gap-2">
+    <div class="flex items-center justify-between gap-2">
       <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-muted">
         Gaya Penjelasan FUWA AI
       </h3>
@@ -50,16 +52,16 @@
       <button
         type="button"
         disabled={ctrl.saving}
-        class="neo-control flex flex-col justify-between gap-1 rounded-xl p-2.5 text-left transition {ctrl.explanationStyle ===
+        class="neo-control flex min-h-12 flex-col justify-between gap-2 rounded-xl p-4 text-left transition {ctrl.explanationStyle ===
         'structured'
           ? 'border-2 border-line bg-mustard/15 shadow-[2px_2px_0px_var(--neo-shadow-color)]'
           : 'border-2 border-line bg-surface hover:bg-surface-soft'}"
         onclick={() => ctrl.selectStyle('structured')}
       >
-        <div class="flex w-full items-start justify-between gap-1">
+        <div class="flex w-full items-start justify-between gap-2">
           <span class="text-xs leading-tight font-extrabold text-ink">Bertahap & Interaktif</span>
           {#if ctrl.explanationStyle === 'structured'}
-            <span class="neo-badge shrink-0 bg-mustard px-1.5 py-0.2 text-[8.5px] text-on-mustard">Aktif</span>
+            <span class="neo-badge shrink-0 bg-mustard px-2 py-0.5 text-[8.5px] text-on-mustard">Aktif</span>
           {/if}
         </div>
         <p class="text-[10.5px] leading-snug text-muted">
@@ -70,16 +72,16 @@
       <button
         type="button"
         disabled={ctrl.saving}
-        class="neo-control flex flex-col justify-between gap-1 rounded-xl p-2.5 text-left transition {ctrl.explanationStyle ===
+        class="neo-control flex min-h-12 flex-col justify-between gap-2 rounded-xl p-4 text-left transition {ctrl.explanationStyle ===
         'analogy'
           ? 'border-2 border-line bg-mustard/15 shadow-[2px_2px_0px_var(--neo-shadow-color)]'
           : 'border-2 border-line bg-surface hover:bg-surface-soft'}"
         onclick={() => ctrl.selectStyle('analogy')}
       >
-        <div class="flex w-full items-start justify-between gap-1">
+        <div class="flex w-full items-start justify-between gap-2">
           <span class="text-xs leading-tight font-extrabold text-ink">Analogi Nyata</span>
           {#if ctrl.explanationStyle === 'analogy'}
-            <span class="neo-badge shrink-0 bg-mustard px-1.5 py-0.2 text-[8.5px] text-on-mustard">Aktif</span>
+            <span class="neo-badge shrink-0 bg-mustard px-2 py-0.5 text-[8.5px] text-on-mustard">Aktif</span>
           {/if}
         </div>
         <p class="text-[10.5px] leading-snug text-muted">
@@ -90,16 +92,16 @@
       <button
         type="button"
         disabled={ctrl.saving}
-        class="neo-control flex flex-col justify-between gap-1 rounded-xl p-2.5 text-left transition {ctrl.explanationStyle ===
+        class="neo-control flex min-h-12 flex-col justify-between gap-2 rounded-xl p-4 text-left transition {ctrl.explanationStyle ===
         'concise'
           ? 'border-2 border-line bg-mustard/15 shadow-[2px_2px_0px_var(--neo-shadow-color)]'
           : 'border-2 border-line bg-surface hover:bg-surface-soft'}"
         onclick={() => ctrl.selectStyle('concise')}
       >
-        <div class="flex w-full items-start justify-between gap-1">
+        <div class="flex w-full items-start justify-between gap-2">
           <span class="text-xs leading-tight font-extrabold text-ink">Ringkas & Padat</span>
           {#if ctrl.explanationStyle === 'concise'}
-            <span class="neo-badge shrink-0 bg-mustard px-1.5 py-0.2 text-[8.5px] text-on-mustard">Aktif</span>
+            <span class="neo-badge shrink-0 bg-mustard px-2 py-0.5 text-[8.5px] text-on-mustard">Aktif</span>
           {/if}
         </div>
         <p class="text-[10.5px] leading-snug text-muted">
@@ -109,7 +111,7 @@
     </div>
   </div>
 
-  <div class="flex flex-col gap-2.5 rounded-xl border-2 border-line bg-surface p-3 shadow-[2px_2px_0px_var(--neo-shadow-color)] md:p-3.5">
+  <div class="flex flex-col gap-4 rounded-xl border-2 border-line bg-surface p-4 shadow-[2px_2px_0px_var(--neo-shadow-color)] md:p-6">
     <div class="flex items-start justify-between gap-2">
       <div class="flex items-center gap-2">
         <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border-2 border-line bg-mustard text-on-mustard shadow-[1.5px_1.5px_0px_var(--neo-shadow-color)]">
@@ -160,17 +162,17 @@
       </div>
     </div>
 
-    <div class="flex flex-col gap-1.5">
+    <div class="flex flex-col gap-2">
       <span class="text-[10.5px] font-bold text-muted">
         Saran cepat (klik untuk menambahkan):
       </span>
 
-      <div class="flex flex-wrap gap-1.5">
+      <div class="flex flex-wrap gap-2">
         {#each quickTemplates as tpl}
           <button
             type="button"
             disabled={ctrl.saving}
-            class="neo-control inline-flex items-center gap-1 rounded-lg border-2 border-line bg-surface-soft px-2 py-0.5 text-[10px] font-bold text-ink transition hover:border-line hover:bg-mustard hover:text-on-mustard active:translate-y-px disabled:opacity-50"
+            class="neo-control inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-line bg-surface-soft px-4 py-2 text-xs font-bold text-ink transition hover:border-line hover:bg-mustard hover:text-on-mustard active:translate-y-px disabled:opacity-50"
             onclick={() => ctrl.applyTemplate(tpl.text)}
           >
             <span class="font-extrabold text-mustard">+</span>
@@ -180,11 +182,11 @@
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line/15 pt-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line/15 pt-4">
       <button
         type="button"
         disabled={ctrl.saving || (!ctrl.savedInstructions.trim() && !ctrl.customInstructions.trim())}
-        class="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-2.5 text-xs font-bold text-muted transition hover:bg-danger/10 hover:text-danger disabled:cursor-not-allowed disabled:opacity-40"
+        class="inline-flex min-h-12 items-center gap-2 rounded-xl px-4 text-xs font-bold text-muted transition hover:bg-danger/10 hover:text-danger disabled:cursor-not-allowed disabled:opacity-40"
         onclick={() => ctrl.clearInstructions()}
       >
         <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
@@ -192,6 +194,7 @@
       </button>
 
       <Button
+        bind:this={saveBtn}
         type="submit"
         variant="primary"
         size="sm"

@@ -61,35 +61,37 @@
   });
 </script>
 
-<div class="flex flex-1 flex-col items-center justify-center p-4 text-center md:p-6">
-  <h2
-    in:fly={{ y: 12, duration: 280, delay: 40, easing: cubicOut }}
-    class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl md:text-4xl"
-  >
-    <span>{greeting.salutation},</span>
-    <span
-      class="inline-block -rotate-1 rounded-xl border-2 border-line bg-mustard px-3 py-0.5 text-on-mustard shadow-[3px_3px_0px_var(--neo-shadow-color)] transition-transform duration-200 hover:rotate-0"
+<div class="flex flex-1 flex-col items-center justify-center gap-6 p-4 text-center md:p-6">
+  <div class="flex flex-col items-center gap-2">
+    <h2
+      in:fly={{ y: 12, duration: 280, delay: 40, easing: cubicOut }}
+      class="flex flex-wrap items-center justify-center gap-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl md:text-4xl"
     >
-      {displayName}!
-    </span>
-  </h2>
+      <span>{greeting.salutation},</span>
+      <span
+        class="inline-block -rotate-1 rounded-xl border-2 border-line bg-mustard px-4 py-1 text-on-mustard shadow-[3px_3px_0px_var(--neo-shadow-color)] transition-transform duration-200 hover:rotate-0"
+      >
+        {displayName}!
+      </span>
+    </h2>
 
-  <p
-    in:fly={{ y: 10, duration: 280, delay: 80, easing: cubicOut }}
-    class="mt-3 max-w-lg text-sm leading-relaxed font-medium text-muted sm:text-[15px]"
-  >
-    {greeting.subtitle}
-  </p>
+    <p
+      in:fly={{ y: 10, duration: 280, delay: 80, easing: cubicOut }}
+      class="max-w-lg text-sm leading-relaxed font-medium text-muted sm:text-[15px]"
+    >
+      {greeting.subtitle}
+    </p>
+  </div>
 
-  <div class="mt-7 grid w-full max-w-2xl grid-cols-1 gap-3 text-left sm:grid-cols-2">
+  <div class="grid w-full max-w-2xl grid-cols-1 gap-4 text-left sm:grid-cols-2">
     {#each STARTER_PROMPTS as item, idx}
       <button
         type="button"
         in:fly={{ y: 12, duration: 260, delay: 110 + idx * 40, easing: cubicOut }}
-        class="neo-control group flex min-h-[68px] items-center justify-between gap-3 rounded-xl border-2 border-line bg-surface px-4 py-3 text-left transition hover:bg-surface-soft"
+        class="neo-control group flex min-h-16 items-center justify-between gap-4 rounded-xl border-2 border-line bg-surface p-4 text-left transition hover:bg-surface-soft"
         onclick={() => onselectexample?.(item.question)}
       >
-        <span class="flex min-w-0 flex-col gap-1">
+        <span class="flex min-w-0 flex-col gap-2">
           <span class="text-[11px] font-bold text-primary">
             {item.topic}
           </span>
@@ -108,14 +110,14 @@
   <!-- Curiosity CTA card: Fuwa on the right pointing left into the headline -->
   <div
     in:fly={{ y: 12, duration: 280, delay: 270, easing: cubicOut }}
-    class="mt-5 w-full max-w-2xl"
+    class="w-full max-w-2xl"
   >
     <button
       type="button"
-      class="neo-control group flex w-full touch-manipulation items-end justify-between gap-3 overflow-hidden rounded-2xl border-2 border-line bg-surface px-3.5 pt-3.5 pb-0 text-left transition hover:bg-surface-soft sm:gap-4 sm:px-5 sm:pt-4"
+      class="neo-control group flex w-full touch-manipulation items-end justify-between gap-4 overflow-hidden rounded-2xl border-2 border-line bg-surface px-4 pt-4 pb-0 text-left transition hover:bg-surface-soft md:px-6 md:pt-6"
       onclick={openLibrary}
     >
-      <div class="flex min-w-0 flex-1 flex-col items-start gap-1.5 pb-3.5 sm:pb-4">
+      <div class="flex min-w-0 flex-1 flex-col items-start gap-2 pb-4 md:pb-6">
         <span class="text-sm leading-snug font-extrabold text-ink sm:text-[15px]">
           {ctaCopy.title}
         </span>
@@ -123,7 +125,7 @@
           {ctaCopy.subtitle}
         </span>
         <span
-          class="mt-1.5 inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border-2 border-line bg-mustard px-3 py-1.5 text-xs font-extrabold text-on-mustard shadow-[2px_2px_0px_var(--neo-shadow-color)]"
+          class="mt-2 inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-line bg-mustard px-4 py-2 text-xs font-extrabold text-on-mustard shadow-[2px_2px_0px_var(--neo-shadow-color)]"
         >
           <BookOpen class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{ctaCopy.ctaLabel}</span>

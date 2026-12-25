@@ -22,14 +22,14 @@
 </script>
 
 <div
-  class="group relative flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 py-2 text-sm transition {active
+  class="group relative flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-4 py-2 text-sm transition {active
     ? 'border-2 border-line bg-surface font-bold text-ink shadow-[2.5px_2.5px_0px_var(--neo-shadow-color)]'
     : 'border-2 border-transparent text-ink hover:border-line/40 hover:bg-surface/60'}"
 >
   <a
     href="/chat/{conversation.id}"
     aria-current={active ? 'page' : undefined}
-    class="flex min-h-[40px] flex-1 items-center gap-2.5 truncate"
+    class="flex min-h-12 flex-1 items-center gap-2 truncate"
     onclick={(e) => {
       e.preventDefault();
       onselect?.(conversation.id);
@@ -43,7 +43,7 @@
   <div class="relative">
     <button
       type="button"
-      class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted opacity-80 hover:bg-surface-soft hover:text-ink hover:opacity-100 group-hover:opacity-100"
+      class="inline-flex h-12 w-12 items-center justify-center rounded-xl text-muted opacity-80 hover:bg-surface-soft hover:text-ink hover:opacity-100 group-hover:opacity-100"
       aria-label="Opsi percakapan {conversation.title}"
       aria-expanded={showMenu}
       onclick={() => (showMenu = !showMenu)}
@@ -58,11 +58,11 @@
         onclick={() => (showMenu = false)}
       ></div>
       <div
-        class="absolute right-0 top-9 z-40 flex w-36 flex-col gap-1 rounded-xl border-2 border-line bg-surface p-1.5 shadow-[4px_4px_0px_var(--neo-shadow-color)]"
+        class="absolute right-0 top-12 z-40 flex w-40 flex-col gap-2 rounded-xl border-2 border-line bg-surface p-2 shadow-[4px_4px_0px_var(--neo-shadow-color)]"
       >
         <button
           type="button"
-          class="flex min-h-[36px] w-full items-center gap-2 rounded-lg px-2.5 text-xs text-ink hover:bg-surface-soft"
+          class="flex min-h-12 w-full items-center gap-2 rounded-lg px-4 text-xs text-ink hover:bg-surface-soft"
           onclick={() => {
             showMenu = false;
             onrename?.(conversation);
@@ -73,7 +73,7 @@
         </button>
         <button
           type="button"
-          class="flex min-h-[36px] w-full items-center gap-2 rounded-lg px-2.5 text-xs text-danger hover:bg-danger/10"
+          class="flex min-h-12 w-full items-center gap-2 rounded-lg px-4 text-xs text-danger hover:bg-danger/10"
           onclick={() => {
             showMenu = false;
             ondelete?.(conversation);

@@ -1,7 +1,10 @@
 <script lang="ts">
-  import { BookOpen, Compass, X } from '@lucide/svelte';
-  import { prefersReducedMotion } from 'svelte/motion';
-  import { fade } from 'svelte/transition';
+  import { X } from '@lucide/svelte';
+  import {
+    dialogContent,
+    dialogOverlay,
+    dialogSection,
+  } from '$lib/shared/motion';
   import { Button, FuwaMark } from '$lib/shared/ui';
   import { findManualSection } from '../../domain/manual';
   import {
@@ -9,16 +12,17 @@
     OVERVIEW_TOPIC_ID,
     findMaterialTopic,
   } from '../../domain/materials';
-  import { createSlidingIndicator, modalSpring } from '../motion/guideMotion';
   import { guideModalController } from '../state/guideModal.svelte';
   import GuideMascotPanel from './GuideMascotPanel.svelte';
   import { GuideContentPanel, GuideNav } from './guide';
   import { MaterialsContentPanel, MaterialsNav } from './materials';
 
-  const [sendTab, receiveTab] = createSlidingIndicator();
+  type SakugaTabsEl = HTMLElementTagNameMap['sakuga-tabs'];
 
   const isLibrary = $derived(guideModalController.activeTab === 'library');
+  const activeTabIndex = $derived(isLibrary ? 0 : 1);
   let scrollAreaEl: HTMLDivElement | undefined = $state();
+  let tabsEl = $state<SakugaTabsEl | null>(null);
 
   const mascotState = $derived.by(() => {
     if (isLibrary) {
@@ -45,6 +49,31 @@
     }
   });
 
+  $effect(() => {
+    const el = tabsEl;
+    const idx = activeTabIndex;
+    if (el && el.selected !== idx) {
+      el.selected = idx;
+    }
+  });
+
+  $effect(() => {
+    const el = tabsEl;
+    if (!el) return;
+    const onTabChange = (event: Event) => {
+      const custom = event as CustomEvent<{
+        index?: number;
+        value?: string;
+        label?: string;
+      }>;
+      const val = custom.detail?.value;
+      const nextTab = val === 'manual' ? 'manual' : 'library';
+      guideModalController.setTab(nextTab);
+    };
+    el.addEventListener('change', onTabChange);
+    return () => el.removeEventListener('change', onTabChange);
+  });
+
   function handleKeydown(event: KeyboardEvent) {
     if (event.key === 'Escape' && guideModalController.open) {
       event.stopPropagation();
@@ -57,21 +86,26 @@
 
 {#if guideModalController.open}
   <div
-    transition:fade={{ duration: prefersReducedMotion.current ? 0 : 160 }}
-    class="fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 md:items-center md:p-6"
+    class="fixed inset-0 z-50 flex items-end justify-center p-0 md:items-center md:p-6"
     role="presentation"
-    onclick={(e) => {
-      if (e.target === e.currentTarget) guideModalController.close();
-    }}
   >
     <div
-      transition:modalSpring
+      data-slot="dialog-overlay"
+      transition:dialogOverlay
+      class="fixed inset-0 bg-black/55 supports-backdrop-filter:backdrop-blur-xs"
+      role="presentation"
+      aria-hidden="true"
+      onclick={() => guideModalController.close()}
+    ></div>
+
+    <div
+      transition:dialogContent={{ mobileSheet: true }}
       data-slot="dialog-content"
       role="dialog"
       aria-modal="true"
       aria-labelledby="guide-dialog-title"
       aria-describedby="guide-dialog-desc"
-      class="flex h-[92dvh] max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border-t-2 border-line bg-surface md:h-[88dvh] md:max-h-[720px] md:max-w-6xl md:rounded-2xl md:border-2 md:shadow-[8px_8px_0px_var(--neo-shadow-color)]"
+      class="relative z-10 flex h-[92dvh] max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border-t-2 border-line bg-surface md:h-[88dvh] md:max-h-[720px] md:max-w-6xl md:rounded-2xl md:border-2 md:shadow-[8px_8px_0px_var(--neo-shadow-color)]"
     >
       <div class="flex shrink-0 justify-center pt-2 pb-1 md:hidden" aria-hidden="true">
         <span class="h-1 w-10 rounded-full bg-line/25"></span>
@@ -79,10 +113,10 @@
 
       <div
         data-slot="dialog-header"
-        class="flex shrink-0 flex-col gap-2.5 border-b border-line/20 bg-surface px-4 pt-1 pb-2.5 md:flex-row md:items-center md:justify-between md:border-b-2 md:border-line md:px-5 md:py-3"
+        class="flex shrink-0 flex-col gap-4 border-b border-line/20 bg-surface p-4 md:flex-row md:items-center md:justify-between md:border-b-2 md:border-line md:p-6"
       >
-        <div class="flex min-w-0 items-center justify-between gap-2.5 md:justify-start">
-          <div class="flex min-w-0 items-center gap-2.5">
+        <div class="flex min-w-0 items-center justify-between gap-2 md:justify-start">
+          <div class="flex min-w-0 items-center gap-2">
             <FuwaMark size="sm" />
             <div class="min-w-0">
               <h2
@@ -102,7 +136,7 @@
 
           <button
             type="button"
-            class="inline-flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-xl border border-line/30 bg-surface text-muted transition hover:border-line hover:bg-surface-soft hover:text-ink md:hidden"
+            class="inline-flex h-12 w-12 shrink-0 touch-manipulation items-center justify-center rounded-xl border border-line/30 bg-surface text-muted transition hover:border-line hover:bg-surface-soft hover:text-ink md:hidden"
             aria-label="Tutup pusat belajar"
             onclick={() => guideModalController.close()}
           >
@@ -111,58 +145,19 @@
         </div>
 
         <div class="flex w-full items-center gap-2 md:w-auto">
-          <div
-            data-slot="tabs-list"
-            role="tablist"
-            aria-label="Pilih bagian Pusat Belajar"
-            class="grid w-full grid-cols-2 items-center gap-1 rounded-xl border border-line/30 bg-surface-soft p-1 md:inline-flex md:w-auto"
+          <sakuga-tabs
+            bind:this={tabsEl}
+            class="guide-sakuga-tabs w-full md:w-auto"
+            label="Pilih bagian Pusat Belajar"
+            selected={activeTabIndex}
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={isLibrary}
-              class="relative inline-flex min-h-[40px] touch-manipulation items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs transition md:min-h-[34px] {isLibrary
-                ? 'font-extrabold text-on-mustard'
-                : 'font-bold text-muted hover:text-ink'}"
-              onclick={() => guideModalController.setTab('library')}
-            >
-              {#if isLibrary}
-                <span
-                  aria-hidden="true"
-                  in:receiveTab={{ key: 'guide-tab-pill' }}
-                  out:sendTab={{ key: 'guide-tab-pill' }}
-                  class="absolute inset-0 rounded-lg border-2 border-line bg-mustard shadow-[2px_2px_0px_var(--neo-shadow-color)]"
-                ></span>
-              {/if}
-              <BookOpen class="relative z-10 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span class="relative z-10">Pustaka Materi</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={!isLibrary}
-              class="relative inline-flex min-h-[40px] touch-manipulation items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs transition md:min-h-[34px] {!isLibrary
-                ? 'font-extrabold text-on-mustard'
-                : 'font-bold text-muted hover:text-ink'}"
-              onclick={() => guideModalController.setTab('manual')}
-            >
-              {#if !isLibrary}
-                <span
-                  aria-hidden="true"
-                  in:receiveTab={{ key: 'guide-tab-pill' }}
-                  out:sendTab={{ key: 'guide-tab-pill' }}
-                  class="absolute inset-0 rounded-lg border-2 border-line bg-mustard shadow-[2px_2px_0px_var(--neo-shadow-color)]"
-                ></span>
-              {/if}
-              <Compass class="relative z-10 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span class="relative z-10">Panduan</span>
-            </button>
-          </div>
+            <option value="library">Pustaka Materi</option>
+            <option value="manual">Panduan</option>
+          </sakuga-tabs>
 
           <button
             type="button"
-            class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line/30 bg-surface text-muted transition hover:border-line hover:bg-surface-soft hover:text-ink md:inline-flex"
+            class="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line/30 bg-surface text-muted transition hover:border-line hover:bg-surface-soft hover:text-ink md:inline-flex"
             aria-label="Tutup pusat belajar"
             onclick={() => guideModalController.close()}
           >
@@ -173,7 +168,7 @@
 
       <!-- Collapsible full-width picker on mobile/tablet (< lg) so zero labels ever clip -->
       <div
-        class="shrink-0 border-b border-line/20 bg-surface-soft/55 px-4 py-2.5 lg:hidden"
+        class="max-h-[58dvh] shrink-0 overflow-y-auto border-b border-line/20 bg-surface-soft/55 p-4 lg:hidden"
       >
         {#if isLibrary}
           <MaterialsNav
@@ -190,12 +185,15 @@
         {/if}
       </div>
 
-      <div class="flex min-h-0 flex-1 overflow-hidden">
+      <div
+        in:dialogSection={{ delay: 55, y: 8 }}
+        class="flex min-h-0 flex-1 overflow-hidden"
+      >
         <nav
           data-slot="sidebar"
           data-side="left"
           aria-label={isLibrary ? 'Daftar bab pustaka materi' : 'Daftar bagian panduan'}
-          class="hidden w-52 shrink-0 flex-col gap-5 overflow-y-auto border-r border-line/20 bg-surface-soft/55 p-3 lg:flex xl:w-56"
+          class="hidden w-56 shrink-0 flex-col gap-6 overflow-y-auto border-r border-line/20 bg-surface-soft/55 p-4 lg:flex"
         >
           {#if isLibrary}
             <MaterialsNav
@@ -214,9 +212,9 @@
 
         <div
           bind:this={scrollAreaEl}
-          class="min-w-0 flex-1 overflow-y-auto overscroll-contain bg-background px-4 pt-3.5 pb-[calc(1.75rem+env(safe-area-inset-bottom))] sm:px-5 md:p-6"
+          class="min-w-0 flex-1 overflow-y-auto overscroll-contain bg-background p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:p-6"
         >
-          <div class="mb-5 md:hidden">
+          <div class="mb-6 md:hidden">
             <GuideMascotPanel
               variant="compact"
               message={mascotState.message}
@@ -251,7 +249,7 @@
       </div>
 
       <div
-        class="hidden shrink-0 items-center justify-between gap-3 border-t border-line/20 bg-surface-soft/50 px-5 py-2.5 md:flex"
+        class="hidden shrink-0 items-center justify-between gap-4 border-t border-line/20 bg-surface-soft/50 px-6 py-4 md:flex"
       >
         <p class="truncate text-xs text-muted">
           {#if isLibrary}
@@ -271,3 +269,36 @@
     </div>
   </div>
 {/if}
+
+<style>
+  .guide-sakuga-tabs {
+    --sk-card: var(--surface-soft);
+    --sk-ink: var(--text);
+    --sk-bw: 2px;
+    --sk-sh: 2px 2px 0px var(--neo-shadow-color);
+    display: block;
+    max-width: 100%;
+  }
+
+  .guide-sakuga-tabs::part(tabs) {
+    width: 100%;
+  }
+
+  .guide-sakuga-tabs::part(indicator) {
+    background: var(--mustard);
+    border-color: var(--border);
+  }
+
+  :global(html[data-theme='dark']) .guide-sakuga-tabs::part(indicator) {
+    background: var(--mustard-soft);
+    border-color: var(--mustard);
+  }
+
+  .guide-sakuga-tabs::part(tab) {
+    flex: 1 1 0%;
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 0.75rem;
+    font-family: inherit;
+  }
+</style>

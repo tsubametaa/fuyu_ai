@@ -53,9 +53,9 @@
 </script>
 
 <div
-  class="flex flex-col gap-3 border-t-2 border-line/15 pt-4 sm:flex-row sm:items-center sm:justify-between"
+  class="flex flex-col gap-4 border-t-2 border-line/15 pt-4 sm:flex-row sm:items-center sm:justify-between"
 >
-  <div class="flex flex-wrap items-center justify-between gap-3 sm:justify-start">
+  <div class="flex flex-wrap items-center justify-between gap-4 sm:justify-start">
     <p class="text-xs font-semibold text-muted">
       Menampilkan <span class="font-extrabold text-ink">{startItem}–{endItem}</span>
       dari <span class="font-extrabold text-ink">{totalItems}</span>
@@ -63,7 +63,7 @@
     </p>
 
     {#if onpagesizechange}
-      <div class="w-28">
+      <div class="w-40">
         <Select
           ariaLabel="Jumlah data per halaman"
           value={String(pageSize)}
@@ -77,12 +77,12 @@
 
   <nav
     aria-label="Navigasi halaman"
-    class="flex flex-wrap items-center justify-center gap-1.5 sm:justify-end"
+    class="flex flex-wrap items-center justify-center gap-2 sm:justify-end"
   >
     <button
       type="button"
       disabled={disabled || page <= 1}
-      class="inline-flex h-9 items-center gap-1 rounded-xl border-2 border-line bg-surface px-2.5 text-xs font-bold text-ink shadow-[2px_2px_0px_var(--neo-shadow-color)] transition hover:bg-surface-soft active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
+      class="inline-flex h-12 items-center gap-2 rounded-xl border-2 border-line bg-surface px-4 text-xs font-bold text-ink shadow-[2px_2px_0px_var(--neo-shadow-color)] transition hover:bg-surface-soft active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
       aria-label="Halaman sebelumnya"
       onclick={() => onpagechange(page - 1)}
     >
@@ -92,13 +92,13 @@
 
     {#each visiblePages as token, idx (token === 'ellipsis' ? `e-${idx}` : token)}
       {#if token === 'ellipsis'}
-        <span class="px-1.5 text-xs font-bold text-muted" aria-hidden="true">…</span>
+        <span class="px-2 text-xs font-bold text-muted" aria-hidden="true">…</span>
       {:else}
         <button
           type="button"
           disabled={disabled}
           aria-current={token === page ? 'page' : undefined}
-          class="inline-flex h-9 min-w-[36px] items-center justify-center rounded-xl border-2 px-2 text-xs font-extrabold transition {token ===
+          class="inline-flex h-12 min-w-12 items-center justify-center rounded-xl border-2 px-2 text-xs font-extrabold transition {token ===
           page
             ? 'border-line bg-mustard text-on-mustard shadow-[2px_2px_0px_var(--neo-shadow-color)]'
             : 'border-line/30 bg-surface text-ink hover:border-line hover:bg-surface-soft'}"
@@ -112,7 +112,7 @@
     <button
       type="button"
       disabled={disabled || page >= totalPages}
-      class="inline-flex h-9 items-center gap-1 rounded-xl border-2 border-line bg-surface px-2.5 text-xs font-bold text-ink shadow-[2px_2px_0px_var(--neo-shadow-color)] transition hover:bg-surface-soft active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
+      class="inline-flex h-12 items-center gap-2 rounded-xl border-2 border-line bg-surface px-4 text-xs font-bold text-ink shadow-[2px_2px_0px_var(--neo-shadow-color)] transition hover:bg-surface-soft active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
       aria-label="Halaman berikutnya"
       onclick={() => onpagechange(page + 1)}
     >

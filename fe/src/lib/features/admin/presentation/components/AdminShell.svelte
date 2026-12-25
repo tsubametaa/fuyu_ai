@@ -98,7 +98,7 @@
   {/if}
 
   <aside
-    class="fixed inset-y-0 left-0 z-50 flex h-dvh shrink-0 flex-col overflow-hidden border-line bg-surface-soft transition-all duration-300 ease-in-out lg:static lg:z-auto lg:h-full {mobileOpen
+    class="vt-sidebar fixed inset-y-0 left-0 z-50 flex h-dvh shrink-0 flex-col overflow-hidden border-line bg-surface-soft transition-all duration-300 ease-in-out lg:static lg:z-auto lg:h-full {mobileOpen
       ? 'w-72 translate-x-0 border-r-2 shadow-[6px_0px_0px_var(--neo-shadow-color)]'
       : '-translate-x-full lg:translate-x-0'} {desktopCollapsed
       ? 'lg:pointer-events-none lg:w-0 lg:overflow-hidden lg:border-r-0 lg:opacity-0'
@@ -107,8 +107,8 @@
   >
     <div class="flex h-full w-72 shrink-0 flex-col justify-between overflow-hidden">
       <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
-        <div class="flex h-16 shrink-0 items-center justify-between border-b-2 border-line px-4">
-          <div class="flex items-center gap-2.5">
+        <div class="flex h-16 shrink-0 items-center justify-between gap-2 border-b-2 border-line px-4">
+          <div class="flex items-center gap-2">
             <FuwaMark size="md" />
             <div class="flex flex-col">
               <span class="text-sm font-extrabold text-ink">
@@ -120,7 +120,7 @@
 
           <button
             type="button"
-            class="neo-control inline-flex h-9 w-9 items-center justify-center rounded-xl bg-surface text-ink hover:bg-surface-soft lg:hidden"
+            class="neo-control inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface text-ink hover:bg-surface-soft lg:hidden"
             aria-label="Tutup menu admin"
             onclick={() => (mobileOpen = false)}
           >
@@ -129,7 +129,7 @@
 
           <button
             type="button"
-            class="neo-control hidden h-9 w-9 items-center justify-center rounded-xl bg-surface text-ink hover:bg-surface-soft lg:inline-flex"
+            class="neo-control hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface text-ink hover:bg-surface-soft lg:inline-flex"
             aria-label="Tutup bilah samping"
             title="Tutup bilah samping"
             onclick={() => oncollapse?.()}
@@ -138,12 +138,12 @@
           </button>
         </div>
 
-        <nav class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3">
+        <nav class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4">
           {#each navItems as item}
             <a
               href={item.href}
               onclick={() => (mobileOpen = false)}
-              class="flex min-h-[44px] items-center gap-3 rounded-xl border-2 px-3.5 py-2 text-sm font-bold transition {item.active
+              class="flex min-h-12 items-center gap-2 rounded-xl border-2 px-4 py-2 text-sm font-bold transition {item.active
                 ? 'border-line bg-mustard text-on-mustard shadow-[2.5px_2.5px_0px_var(--neo-shadow-color)]'
                 : 'border-transparent text-ink hover:border-line hover:bg-surface'}"
             >
@@ -164,10 +164,10 @@
         </nav>
       </div>
 
-      <div class="flex shrink-0 flex-col gap-2 border-t-2 border-line p-3">
+      <div class="flex shrink-0 flex-col gap-2 border-t-2 border-line p-4">
         {#if isAuthenticated}
-          <div class="flex items-center justify-between gap-2 rounded-xl border-2 border-line bg-surface px-3 py-2.5">
-            <div class="flex min-w-0 items-center gap-2.5">
+          <div class="flex items-center justify-between gap-2 rounded-xl border-2 border-line bg-surface p-4">
+            <div class="flex min-w-0 items-center gap-2">
               <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-line bg-sage/30 text-ink">
                 <User class="h-4 w-4" aria-hidden="true" />
               </div>
@@ -178,7 +178,7 @@
             </div>
             <button
               type="button"
-              class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-transparent text-danger transition hover:border-danger/30 hover:bg-danger/10"
+              class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-transparent text-danger transition hover:border-danger/30 hover:bg-danger/10"
               aria-label="Keluar dari akun guru"
               title="Keluar"
               onclick={() => onlogout?.()}
@@ -189,7 +189,7 @@
         {:else}
           <a
             href={loginHref}
-            class="neo-control flex min-h-[44px] items-center gap-2.5 bg-surface px-3.5 py-2 text-sm font-bold text-ink hover:bg-surface-soft"
+            class="neo-control flex min-h-12 items-center gap-2 bg-surface px-4 py-2 text-sm font-bold text-ink hover:bg-surface-soft"
           >
             <LogIn class="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Masuk Akun Guru</span>
@@ -198,14 +198,14 @@
         <div class="grid grid-cols-2 gap-2">
           <a
             href={homeHref}
-            class="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border-2 border-border-subtle bg-surface px-2.5 text-xs font-bold text-ink hover:border-line"
+            class="flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-border-subtle bg-surface px-2 text-xs font-bold text-ink hover:border-line"
           >
             <Home class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Home</span>
           </a>
           <a
             href={chatHref}
-            class="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border-2 border-border-subtle bg-surface px-2.5 text-xs font-bold text-ink hover:border-line"
+            class="flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-border-subtle bg-surface px-2 text-xs font-bold text-ink hover:border-line"
           >
             <MessageSquare class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Chat</span>
@@ -216,11 +216,11 @@
   </aside>
 
   <div class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-    <header class="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b-2 border-line bg-surface px-4 lg:px-6">
-      <div class="flex min-w-0 items-center gap-3">
+    <header class="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b-2 border-line bg-surface px-4 md:px-6">
+      <div class="flex min-w-0 items-center gap-2">
         <button
           type="button"
-          class="neo-control flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface text-ink hover:bg-surface-soft {desktopCollapsed
+          class="neo-control flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface text-ink hover:bg-surface-soft {desktopCollapsed
             ? 'lg:flex'
             : 'lg:hidden'}"
           aria-label={toggleTitle}
@@ -243,7 +243,7 @@
       />
     </header>
 
-    <main class="min-h-0 flex-1 overflow-y-auto p-4 md:p-6">
+    <main class="vt-stage min-h-0 flex-1 overflow-y-auto p-4 md:p-6">
       <div class="w-full">
         {#if children}
           {@render children()}
